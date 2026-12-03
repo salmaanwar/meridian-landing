@@ -92,37 +92,31 @@
     io.observe(document.getElementById("notes"));
   }
 
-  // S9 chains: live clocks per city + checklist that keeps the group standard and swaps local items
-  const CH = {"cairo": ["Meridian Cairo", "العربية", [["Prayer mat laid out, facing the Qibla", "Local"], ["Bottled water ×4, not tap", "Local"]]], "dubai": ["Meridian Dubai", "العربية · English", [["Arabic coffee and dates set-up", "Local"], ["Blackout curtains drawn by noon", "Local"]]], "manila": ["Meridian Manila", "Filipino", [["Slippers at the door", "Local"], ["Umbrella in the wardrobe", "Local"]]], "tokyo": ["Meridian Tokyo", "日本語", [["Slippers at the door", "Local"], ["Yukata folded on the bed", "Local"]]], "london": ["Meridian London", "English", [["Kettle and tea tray", "Local"], ["UK plug adapter on the desk", "Local"]]]};
-  const cbtn = [...document.querySelectorAll(".clock-btn")];
-  if (cbtn.length) {
-    const loc = document.getElementById("cl-local"), hotel = document.getElementById("cl-hotel"), lang = document.getElementById("cl-lang"), cn = document.getElementById("cl-n"), cc = document.getElementById("cl-city");
+  // S9 chains: click a country (pin or its dots) to load that property's checklist; group items never change
+  const CH = {"egypt": ["Meridian Cairo", "Cairo", "Africa/Cairo", "العربية", ["Prayer mat laid out, facing the Qibla", "Bottled water ×4, not tap"]], "uae": ["Meridian Dubai", "Dubai", "Asia/Dubai", "العربية · English", ["Arabic coffee and dates set-up", "Blackout curtains drawn by noon"]], "philippines": ["Meridian Manila", "Manila", "Asia/Manila", "Filipino", ["Slippers at the door", "Umbrella in the wardrobe"]], "japan": ["Meridian Tokyo", "Tokyo", "Asia/Tokyo", "日本語", ["Slippers at the door", "Yukata folded on the bed"]], "uk": ["Meridian London", "London", "Europe/London", "English", ["Kettle and tea tray", "UK plug adapter on the desk"]]};
+  const pins = [...document.querySelectorAll(".pin")];
+  if (pins.length) {
+    const $ = id => document.getElementById(id), loc = $("cl-local");
+    const order = pins.map(p => p.dataset.c);
+    let cur = order[0], ci = 0, timer = null, userPicked = false;
+    const time = () => { $("cl-time").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: CH[cur][2], hour: "2-digit", minute: "2-digit" }).format(new Date()); };
     const pick = (k) => {
-      const [h, l, items] = CH[k];
-      cbtn.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.city === k)));
-      hotel.textContent = h; lang.textContent = l; cn.textContent = items.length; cc.textContent = h.replace("Meridian ", "");
-      loc.innerHTML = items.map(([t, g]) => `<li><span class="tick" aria-hidden="true"></span>${t}<span class="tag">${g}</span></li>`).join("");
+      cur = k; const [h, city, , lang, items] = CH[k];
+      pins.forEach(p => p.setAttribute("aria-pressed", String(p.dataset.c === k)));
+      document.querySelectorAll(".mdots-c").forEach(d => d.classList.toggle("on", d.dataset.c === k));
+      $("cl-hotel").textContent = h; $("cl-lang").textContent = lang; $("cl-n").textContent = items.length; $("cl-city").textContent = city;
+      loc.innerHTML = items.map(t => `<li><span class="tick" aria-hidden="true"></span>${t}<span class="tag">Local</span></li>`).join("");
+      time();
     };
-    let ci = 0, timer = null, userPicked = false;
-    cbtn.forEach((b, i) => b.addEventListener("click", () => { userPicked = true; clearInterval(timer); ci = i; pick(b.dataset.city); }));
-    pick(cbtn[0].dataset.city);
-    const tick = () => {
-      const now = new Date();
-      document.querySelectorAll(".clock").forEach(el => {
-        const p = new Intl.DateTimeFormat("en-GB", { timeZone: el.dataset.tz, hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" }).formatToParts(now);
-        const g = t => +p.find(x => x.type === t).value, H = g("hour"), M = g("minute"), S = g("second");
-        el.querySelector(".hh").style.transform = `rotate(${(H % 12) * 30 + M / 2}deg)`;
-        el.querySelector(".mm").style.transform = `rotate(${M * 6 + S / 10}deg)`;
-        el.querySelector(".ss").style.transform = `rotate(${S * 6}deg)`;
-      });
-      document.querySelectorAll(".clock-btn .time").forEach(el => { el.textContent = new Intl.DateTimeFormat("en-GB", { timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit" }).format(now); });
-    };
-    tick(); setInterval(tick, 1000);
+    const choose = k => { userPicked = true; clearInterval(timer); ci = order.indexOf(k); pick(k); };
+    pins.forEach(p => p.addEventListener("click", () => choose(p.dataset.c)));
+    document.querySelectorAll(".mdots-c").forEach(d => d.addEventListener("click", () => choose(d.dataset.c)));
+    pick(cur); setInterval(time, 15000);
     if (!reduce.matches) {
       new IntersectionObserver(([en]) => {
         clearInterval(timer);
-        if (en.isIntersecting && !userPicked) timer = setInterval(() => { ci = (ci + 1) % cbtn.length; pick(cbtn[ci].dataset.city); }, 3500);
-      }, { threshold: 0.4 }).observe(document.getElementById("chains"));
+        if (en.isIntersecting && !userPicked) timer = setInterval(() => { ci = (ci + 1) % order.length; pick(order[ci]); }, 3500);
+      }, { threshold: 0.4 }).observe($("chains"));
     }
   }
 
