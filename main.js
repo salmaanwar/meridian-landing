@@ -258,24 +258,20 @@
     b.classList.add("sent"); b.textContent += " ✓";
   }));
 
-  // inspection
-  const items = [...document.querySelectorAll("#insp-list button")];
-  const score = $("insp-score"), go = $("insp-go"), note = $("io-note");
-  const render = (pop) => {
-    const failed = items.filter((b) => b.getAttribute("aria-pressed") === "true");
-    const pts = 100 - failed.reduce((a, b) => a + +b.dataset.w, 0);
-    const pass = pts >= 90;
-    score.querySelector("b").textContent = pts; score.classList.toggle("low", !pass);
-    go.textContent = pass ? "Pass · 412 is ready" : `Send back to Joy · ${failed.length} ${failed.length === 1 ? "item" : "items"}`;
-    go.classList.toggle("is-back", !pass);
-    note.classList.toggle("is-back", !pass);
-    const name = (b) => b.firstChild.textContent.trim();
-    note.innerHTML = pass
-      ? `<h4><i>✓</i>412 passed · ${pts}/100</h4><p>${failed.length ? "Small note: " + failed.map(name).join(", ").toLowerCase() + "." : "Nothing to fix. Nice work."}</p><div class="io-ready">● Reception: 412 is ready</div>`
-      : `<h4><i>!</i>412 needs a fix · ${pts}/100</h4><p>Fix only these, then send it back:</p><ul class="io-items">${failed.map((b) => `<li><span class="ph">📷</span>${name(b)}</li>`).join("")}</ul><div class="io-fix">Fixed · send for re-check</div>`;
-    if (pop && !reduce.matches) { note.classList.remove("pop"); void note.offsetWidth; note.classList.add("pop"); }
+  // inspection: switch between a pass (92) and a fix (84)
+  const R = {
+    pass: { score: 92, chip: "✓ 412 passed", h: "Moves on to the next room.", p: "Reception sees 412 as Ready straight away. No phone call." },
+    fix: { score: 84, chip: "2 items to fix", h: "Fixes only what failed.", p: "Mirrors and glass, bathroom floor. Then she sends it back for a re-check." },
   };
-  items.forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); render(false); }));
-  go.addEventListener("click", () => render(true));
-  render(false);
+  const ipBtns = [...document.querySelectorAll(".ip-switch button")];
+  const showR = (k) => {
+    const r = R[k];
+    ipBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.r === k)));
+    document.querySelectorAll(".ip-rules li").forEach((li) => li.classList.toggle("on", li.dataset.r === k));
+    $("ip-score").querySelector("b").textContent = r.score;
+    $("ip-score").classList.toggle("is-fix", k === "fix"); $("ip-note").classList.toggle("is-fix", k === "fix");
+    $("ip-note").textContent = r.chip; $("ip-h").textContent = r.h; $("ip-p").textContent = r.p;
+  };
+  ipBtns.forEach((b) => b.addEventListener("click", () => showR(b.dataset.r)));
+  if (ipBtns.length) showR("pass");
 })();

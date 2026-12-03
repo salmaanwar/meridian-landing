@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=58">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -302,43 +302,45 @@
   </div>
 </section>
 
-<!-- S10b · Inspection: tap items to fail them, score decides Ready or send back -->
+<!-- S10b · Inspection: two cards (supervisor, housekeeper); switch between a pass and a fail -->
 <section class="sec alt screen insp-sec" id="inspect" aria-labelledby="insp-title">
-  <div class="wrap insp-layout">
-    <figure class="insp-photo">
-      <img src="media/inspect-supervisor.webp" alt="A supervisor in a navy blazer checks her phone beside a freshly made bed." width="900" height="1200" loading="lazy">
-      <figcaption class="insp-side">
-        <h2 class="h2" id="insp-title">Inspect a room in two minutes.</h2>
-        <ul class="insp-rules">
-          <li><b class="g">90 or more</b>The room goes to Ready. Reception sees it straight away.</li>
-          <li><b class="r">Under 90</b>It goes back to the housekeeper with your photos.</li>
-          <li><b>Re-check</b>They fix only what failed. You check only that.</li>
-        </ul>
-      </figcaption>
-    </figure>
+  <div class="wrap">
+    <header class="insp-head">
+      <h2 class="h2" id="insp-title">Inspect a room in two minutes.</h2>
+      <p>The supervisor checks. The housekeeper fixes only what failed. Nobody walks back and forth.</p>
+    </header>
+    <div class="insp-flow">
+      <article class="ip-card">
+        <div class="ip-photo"><img src="media/inspect-supervisor.webp" alt="A supervisor in a navy blazer checks her phone beside a freshly made bed." width="896" height="1200" loading="lazy">
+          <span class="ip-chip" id="ip-score">Room 412 · <b>92</b>/100</span></div>
+        <div class="ip-body">
+          <span class="ip-role">Supervisor</span>
+          <h3>Checks the room on her phone.</h3>
+          <p>Taps anything that isn't right and takes a photo. The app adds up the score.</p>
+        </div>
+      </article>
 
-    <div class="insp-demo">
-      <div class="insp-card">
-        <div class="ic-head"><div><b>Inspect 412</b><span>Departure · twin · cleaned by Joy</span></div><div class="score" id="insp-score" aria-live="polite"><b>92</b><span>/100</span></div></div>
-        <p class="ic-hint">Tap a line to mark it as failed</p>
-        <ul class="ic-list" id="insp-list">
-          <li><button type="button" data-w="15" aria-pressed="false">Bed made, corners tight<span class="pts">15</span></button></li>
-          <li><button type="button" data-w="20" aria-pressed="false">Bathroom clean and dry<span class="pts">20</span></button></li>
-          <li><button type="button" data-w="12" aria-pressed="false">Floor and under the bed<span class="pts">12</span></button></li>
-          <li><button type="button" data-w="10" aria-pressed="false">Surfaces dusted<span class="pts">10</span></button></li>
-          <li><button type="button" data-w="10" aria-pressed="false">Minibar restocked<span class="pts">10</span></button></li>
-          <li><button type="button" data-w="9" aria-pressed="false">Amenities in place<span class="pts">9</span></button></li>
-          <li><button type="button" data-w="8" aria-pressed="true">Mirrors and glass<span class="pts">8</span></button></li>
-          <li><button type="button" data-w="6" aria-pressed="false">Bin empty, room smells fresh<span class="pts">6</span></button></li>
-          <li><button type="button" data-w="10" aria-pressed="false">Guest notes followed<span class="pts">10</span></button></li>
+      <div class="ip-mid">
+        <div class="ip-switch" role="group" aria-label="Show an inspection result">
+          <button type="button" aria-pressed="true" data-r="pass">Score 92</button>
+          <button type="button" aria-pressed="false" data-r="fix">Score 84</button>
+        </div>
+        <svg class="ip-arrow" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8h112M106 2l8 6-8 6"/></svg>
+        <ul class="ip-rules">
+          <li data-r="pass"><b>90 or more</b>Room goes to Ready</li>
+          <li data-r="fix"><b>Under 90</b>Back to the housekeeper, with photos</li>
         </ul>
-        <button type="button" class="btn ic-go" id="insp-go">Pass · 412 is ready</button>
       </div>
 
-      <div class="insp-out" id="insp-out" aria-live="polite">
-        <p class="io-label">What Joy sees</p>
-        <div class="io-note" id="io-note"></div>
-      </div>
+      <article class="ip-card">
+        <div class="ip-photo"><img src="media/inspect-housekeeper.webp" alt="A housekeeper in a teal uniform polishes a bathroom mirror and checks her phone." width="1100" height="825" loading="lazy">
+          <span class="ip-chip" id="ip-note"></span></div>
+        <div class="ip-body">
+          <span class="ip-role">Housekeeper</span>
+          <h3 id="ip-h"></h3>
+          <p id="ip-p"></p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -428,6 +430,6 @@
 </footer>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<script src="main.js?v=22"></script>
+<script src="main.js?v=23"></script>
 </body>
 </html>
