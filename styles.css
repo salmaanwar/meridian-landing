@@ -723,3 +723,17 @@ form[hidden] { display: none; }
 .lsel-more { margin-top: 4px; padding: 8px 10px 4px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); cursor: default; }
 .lsel-greet { margin: 4px 0 clamp(14px, 2.6vh, 26px); }
 .lsel-greet .lsel-btn { background: transparent; border-color: rgba(255,255,255,.28); backdrop-filter: none; }
+
+/* inspection: portrait photo with copy over a gradient, then checklist + result */
+.insp-layout { grid-template-columns: minmax(300px, 400px) auto; justify-content: center; align-items: stretch; }
+.insp-photo { position: relative; margin: 0; border-radius: 22px; overflow: hidden; min-height: min(420px, calc(100svh - 110px)); display: flex; align-items: flex-end; }
+.insp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.insp-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,30,38,.94) 0%, rgba(10,30,38,.78) 42%, rgba(10,30,38,0) 72%); }
+.insp-photo .insp-side { position: relative; z-index: 1; padding: 0 22px min(20px, 2.6vh); color: #fff; }
+.insp-photo .h2 { font-size: clamp(22px, min(2vw, 4.4vh), 30px); color: #fff; }
+.insp-photo .insp-rules { margin-top: min(12px, 1.6vh); gap: min(8px, 1.1vh); }
+.insp-photo .insp-rules li { font-size: 13.5px; color: rgba(255,255,255,.86); }
+.insp-photo .insp-rules b { font-size: 11.5px; color: #7cc9dc; }
+.insp-photo .insp-rules b.g { color: #6ee7a0; } .insp-photo .insp-rules b.r { color: #fdba74; }
+.insp-demo { align-self: center; }
+@media (max-width: 1023px) { .insp-layout { grid-template-columns: 1fr; } .insp-photo { min-height: 420px; } }
