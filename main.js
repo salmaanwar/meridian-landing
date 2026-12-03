@@ -125,6 +125,22 @@
     }
   }
 
+  // S11 try: stepper; each progress bar's end moves to the next step; click to jump
+  const tsteps = [...document.querySelectorAll(".tstep")], tscreens = [...document.querySelectorAll(".tscreen")];
+  if (tsteps.length) {
+    const sec = document.getElementById("try");
+    const go = (i) => {
+      tsteps.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      tscreens.forEach((im, k) => { im.classList.toggle("on", k === i); im.alt = k === i ? "The Meridian app: " + tsteps[i].querySelector("b").textContent : ""; });
+    };
+    tsteps.forEach((b, i) => {
+      b.addEventListener("click", () => { b.setAttribute("aria-pressed", "false"); void b.offsetWidth; go(i); });
+      b.querySelector(".tbar").addEventListener("animationend", () => go((i + 1) % tsteps.length));
+    });
+    sec.classList.add("paused");
+    new IntersectionObserver(([en]) => sec.classList.toggle("paused", !en.isIntersecting), { threshold: 0.4 }).observe(sec);
+  }
+
   // S7 shift: linear scroll-linked horizontal track (curve unresolved, U-007)
   const wrap = document.getElementById("shift-track-wrap"), track = document.getElementById("track");
   const dots = [...document.querySelectorAll(".dots i")];
