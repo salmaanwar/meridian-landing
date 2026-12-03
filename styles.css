@@ -356,7 +356,7 @@ a { color: inherit; }
 @media (max-width: 1023px) { .panels2 { grid-template-columns: 1fr; } .panel2 { padding: 30px; } }
 
 /* S11 try v2: stepper + phone + key card */
-.try2 { width: 100%; display: grid; grid-template-columns: minmax(320px, 520px) 1fr; gap: clamp(28px, 4vw, 72px); align-items: center; }
+.try2 { width: 100%; display: grid; grid-template-columns: minmax(320px, 520px) auto; justify-content: center; gap: clamp(40px, 6vw, 96px); align-items: center; }
 .try-steps .h2 { font-size: clamp(26px, min(2.8vw, 5vh), 44px); margin-bottom: min(22px, 3vh); }
 .tsteps { list-style: none; margin: 0; padding: 0; counter-reset: none; }
 .tstep { appearance: none; border: 0; background: none; font: inherit; color: var(--muted); text-align: start; cursor: pointer; width: 100%; display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; padding: min(9px, 1.3vh) 0 0; position: relative; }
