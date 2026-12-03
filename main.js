@@ -110,7 +110,12 @@
     };
     const choose = k => { userPicked = true; clearInterval(timer); ci = order.indexOf(k); pick(k); };
     pins.forEach(p => p.addEventListener("click", () => choose(p.dataset.c)));
-    document.querySelectorAll(".mdots-c").forEach(d => d.addEventListener("click", () => choose(d.dataset.c)));
+    document.querySelectorAll(".mhit").forEach(d => {
+      const dots = document.querySelector(`.mdots-c[data-c="${d.dataset.c}"]`);
+      d.addEventListener("click", () => choose(d.dataset.c));
+      d.addEventListener("mouseenter", () => dots.classList.add("hov"));
+      d.addEventListener("mouseleave", () => dots.classList.remove("hov"));
+    });
     pick(cur); setInterval(time, 15000);
     if (!reduce.matches) {
       new IntersectionObserver(([en]) => {
