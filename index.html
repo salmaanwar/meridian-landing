@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -279,24 +279,30 @@
 <!-- S13 · Start your free trial -->
 <section class="sec screen" id="trial" aria-labelledby="trial-title">
   <div class="trial">
-    <div>
-      <h2 class="h2" id="trial-title">Give your floor a better morning.</h2>
-      <p class="lead" style="margin-top:20px;color:var(--on-dark-2)">Start a 30-day free trial for one property. You'll get demo rooms today and a link to send to your housekeepers.</p>
-      <ul class="promise"><li>No credit card</li><li>Every room, unlimited staff</li><li>Cancel any time</li></ul>
+    <div class="trial-copy">
+      <h2 class="trial-title" id="trial-title">Try Meridian free for 30 days.</h2>
+      <p class="trial-sub">One hotel. All rooms, all staff, all languages. No credit card.</p>
+      <ol class="trial-steps" aria-label="What happens next">
+        <li><b>Fill in the form</b><span>Takes a minute.</span></li>
+        <li><b>Get your login by email</b><span>The same day, with demo rooms ready.</span></li>
+        <li><b>Send the app link to your team</b><span>Housekeepers sign in on their own phones.</span></li>
+      </ol>
     </div>
-    <div>
+    <div class="trial-card">
       <form id="trial-form" novalidate>
-        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-        <div class="field full"><label for="f-hotel">Hotel or group name</label><input id="f-hotel" name="hotel" autocomplete="organization" required aria-describedby="e-hotel"><span class="err" id="e-hotel"></span></div>
-        <div class="field"><label for="f-rooms">Number of rooms</label><select id="f-rooms" name="rooms" required aria-describedby="e-rooms"><option value="">Choose</option><option>1–50</option><option>51–150</option><option>151–400</option><option>400+</option></select><span class="err" id="e-rooms"></span></div>
-        <div class="field"><label for="f-pms">PMS</label><select id="f-pms" name="pms" required aria-describedby="e-pms"><option value="">Choose</option><option>Oracle OPERA</option><option>Mews</option><option>Cloudbeds</option><option>Protel</option><option>Other</option></select><span class="err" id="e-pms"></span></div>
-        <button class="btn btn-light" type="submit">Start free trial</button>
+        <div class="field full"><label for="f-hotel">Hotel name</label><input id="f-hotel" name="hotel" autocomplete="organization" required aria-describedby="e-hotel"><span class="err" id="e-hotel"></span></div>
+        <div class="field"><label for="f-rooms">Rooms</label><select id="f-rooms" name="rooms" required aria-describedby="e-rooms"><option value="">Choose</option><option>1–50</option><option>51–150</option><option>151–400</option><option>400+</option></select><span class="err" id="e-rooms"></span></div>
+        <div class="field"><label for="f-pms">PMS</label><select id="f-pms" name="pms" required aria-describedby="e-pms"><option value="">Choose</option><option>Oracle OPERA</option><option>Mews</option><option>Cloudbeds</option><option>Protel</option><option>Other</option><option>We don't use one</option></select><span class="err" id="e-pms"></span></div>
+        <button class="btn trial-btn" type="submit">Start free trial <span aria-hidden="true">→</span></button>
+        <p class="trial-fine">No credit card. Cancel any time.</p>
       </form>
       <div class="success" id="success" role="status" tabindex="-1">
-        <h3>Check your inbox.</h3>
-        <p class="lead" style="color:var(--on-dark-2)">We've sent your sandbox link to <strong id="s-email"></strong>. Share it with two housekeepers and clean your first room together.</p>
-        <p style="font-size:14px;color:var(--on-dark-2);margin-top:24px">(Demo page: nothing was sent or stored.)</p>
+        <span class="success-tick" aria-hidden="true">✓</span>
+        <h3>Thanks. We've got it.</h3>
+        <p>We'll email your login to <strong id="s-email"></strong> today.</p>
+        <p class="trial-fine">Demo page: nothing was sent or stored.</p>
       </div>
     </div>
   </div>
@@ -318,6 +324,6 @@
 </footer>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<script src="main.js?v=17"></script>
+<script src="main.js?v=19"></script>
 </body>
 </html>

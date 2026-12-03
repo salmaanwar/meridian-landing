@@ -165,11 +165,11 @@
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     const ok = [
-      msg("name", d.name.trim() ? "" : "Please add your name."),
-      msg("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? "Please enter a valid email." : free.test(d.email) ? "Use your work email so we can set up your hotel." : ""),
-      msg("hotel", d.hotel.trim() ? "" : "Please add your hotel or group."),
-      msg("rooms", d.rooms ? "" : "Please choose a range."),
-      msg("pms", d.pms ? "" : "Please choose your PMS."),
+      msg("name", d.name.trim() ? "" : "Enter your name."),
+      msg("email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? "Enter a valid email." : free.test(d.email) ? "Use your hotel email, not a personal one." : ""),
+      msg("hotel", d.hotel.trim() ? "" : "Enter your hotel name."),
+      msg("rooms", d.rooms ? "" : "Choose how many rooms."),
+      msg("pms", d.pms ? "" : "Choose your PMS."),
     ].every(Boolean);
     if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
     document.getElementById("s-email").textContent = d.email;
