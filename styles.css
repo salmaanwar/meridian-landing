@@ -837,19 +837,7 @@ form[hidden] { display: none; }
 .ip-chip { left: auto; inset-inline-start: 12px; }
 [dir="rtl"] .step-count { direction: ltr; }
 
-/* inspector (supervisor) half of the inspection card: dark teal, so the two roles read as two sides */
-.insp-flow .ip-card:first-of-type { background: var(--dark); color: #fff; }
-.insp-flow .ip-card:first-of-type .ip-role { color: #8fd3e0; }
-.insp-flow .ip-card:first-of-type h3 { color: #fff; }
-.insp-flow .ip-card:first-of-type .ip-body p { color: rgba(255,255,255,.78); }
-.insp-flow .ip-card + .ip-card { border-inline-start: 0; }
 html, body { overflow-x: clip; }
-/* the inspector column runs dark all the way down, including its rule cell */
-.insp-flow .ip-rules li[data-r="pass"], .insp-flow .ip-rules li[data-r="pass"].on { background: var(--dark); color: rgba(255,255,255,.85); opacity: 1; }
-.insp-flow .ip-rules li[data-r="pass"] b { color: #6ee7a0; }
-.insp-flow .ip-rules li[data-r="pass"]:not(.on) { color: rgba(255,255,255,.55); }
-.insp-flow .ip-rules li[data-r="pass"] { box-shadow: 0 -1px 0 var(--dark); }
-.insp-flow .ip-rules { border-top: 0; }
-.insp-flow .ip-rules li[data-r="pass"] { box-shadow: none; }
-.insp-flow .ip-rules li[data-r="fix"] { border-top: 1px solid #e6ecee; }
-.insp-flow .ip-rules li[data-r="pass"] { box-shadow: 0 -2px 0 var(--dark); position: relative; }
+
+/* the two supervisor sections (portal + inspection) share one background, so they read as one part of the page */
+.sup-sec, .insp-sec { background: #e3f0f3; }
