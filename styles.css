@@ -139,6 +139,7 @@ a { color: inherit; }
 }
 
 /* S4 at a glance */
+.glance { max-width: 640px; margin-inline: auto; }
 .spec { list-style: none; padding: 0; margin: min(32px, 4vh) 0 min(28px, 3.5vh); border-top: 1px solid var(--line); }
 .spec div { display: flex; justify-content: space-between; gap: 24px; padding: min(14px, 1.7vh) 0; border-bottom: 1px solid var(--line); }
 .spec dt { color: var(--muted); }
