@@ -152,22 +152,26 @@ a { color: inherit; }
 
 /* S5 floor today */
 .floor-title { max-width: 18em; margin-inline: auto; text-align: center; text-wrap: balance; }
-.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: min(40px, 5vh); }
-.pain { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: min(24px, 3vh) 22px; display: flex; flex-direction: column; }
-.pain-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
-.pain-tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.pain-snip { margin: min(16px, 2vh) 0; height: 84px; box-sizing: border-box; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
-.snip-paper { background: #fbfaf6; border: 1px dashed #d9d4c7; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink-2); }
+.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: min(36px, 4.5vh); }
+.pain { background: var(--bg); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.12); }
+.pain-media { position: relative; margin: 0; aspect-ratio: 16 / 9; max-height: max(150px, 30vh); overflow: hidden; }
+.pain-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.pain:hover .pain-media img { transform: scale(1.04); }
+.pain-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.35), transparent 60%); }
+.pain-snip { position: absolute; z-index: 1; left: 14px; bottom: 14px; max-width: calc(100% - 28px); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; line-height: 1.35; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 6px 18px -6px rgba(0,0,0,.35); }
+.snip-paper { background: #fbfaf6; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink-2); transform: rotate(-2deg); }
 .snip-paper .row b { display: inline-block; width: 3.2em; }
 .snip-paper .stale { text-decoration: line-through; text-decoration-color: var(--urgent); color: var(--muted); }
-.snip-paper .stamp { font-size: 11px; color: var(--muted); }
-.snip-chat { background: #f0f0f0; align-items: flex-start; }
-.snip-chat .bubble { background: #fff; border-radius: 10px 10px 10px 2px; padding: 6px 10px; box-shadow: 0 1px 1px rgba(0,0,0,.06); color: var(--ink-2); }
-.snip-chat .meta, .snip-radio .meta { font-size: 11px; color: var(--muted); }
-.snip-radio { background: var(--brand-50); }
-.snip-radio .quote { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-.pain h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 6px; }
-.pain p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.snip-paper .stamp { font-size: 10.5px; color: var(--muted); }
+.snip-chat { background: #fff; border-radius: 12px 12px 12px 3px; color: var(--ink-2); }
+.snip-chat .meta, .snip-radio .meta { font-size: 10.5px; color: var(--muted); }
+.snip-radio { background: #fff; }
+.snip-radio .quote { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.pain-body { padding: min(18px, 2.4vh) 20px min(20px, 2.6vh); }
+.pain-tool { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+.pain h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 4px; }
+.pain p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) { .pain:hover .pain-media img { transform: none; } }
 @media (max-width: 1023px) { .pains { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
 .alt { background: var(--bg-alt); }
 .scenes { margin-top: min(40px, 5vh); border-top: 1px solid var(--line); }
