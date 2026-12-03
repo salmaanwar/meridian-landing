@@ -123,21 +123,19 @@ a { color: inherit; }
 .stage .clip { position: absolute; inset: 0; z-index: 3; clip-path: inset(0.7cqw 35.95cqw 0.7cqw 35.95cqw); }
 .stage .clip video { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.03) contrast(1.02); }
 .stage .island { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); top: -1.6cqw; width: 6cqw; height: 1.6cqw; border-radius: 2cqw; background: #111; }
-.window-copy { position: absolute; inset-inline-start: var(--m); top: 50%; transform: translateY(-50%); z-index: 5; max-width: 300px; }
+.window-copy { position: absolute; inset-inline-start: var(--m); top: 50%; transform: translateY(-50%); z-index: 5; max-width: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: min(28px, 3.5vh); }
 .window-copy p { font-size: clamp(20px, min(2vw, 3.4vh), 30px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
-.window-cta { position: absolute; inset-inline-end: var(--m); top: 50%; transform: translateY(-50%); z-index: 5; display: flex; align-items: center; gap: 14px; }
+.window-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .window-cta span { font-size: 15px; color: var(--muted); }
 .window-foot { position: absolute; inset: auto var(--m) 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; z-index: 5; }
 .window-foot .scroll { grid-column: 2; font-size: 14px; color: var(--brand); text-align: center; text-decoration: none; }
-.qr { grid-column: 3; justify-self: end; display: flex; flex-direction: column; align-items: end; gap: 6px; font-size: 13px; text-decoration: none; }
+.qr { display: flex; align-items: center; gap: 12px; font-size: 13px; text-decoration: none; }
 .qr img { width: 70px; height: 70px; }
 .play-toggle { position: absolute; z-index: 6; inset-inline-start: var(--m); bottom: 22px; border: 0; background: var(--bg-alt); border-radius: 999px; min-height: 36px; padding: 0 14px; font: 500 13px var(--font); cursor: pointer; }
 @media (max-width: 1100px) {
   .window { height: auto; padding: 100px 0 140px; display: block; }
   .window-wrap { position: static; }
-  .window-copy, .window-cta { position: static; transform: none; max-width: none; padding: 0 var(--m); }
-  .window-copy { margin-bottom: 50px; }
-  .window-cta { margin-top: 60px; }
+  .window-copy { position: static; transform: none; max-width: none; padding: 0 var(--m); margin-bottom: 50px; }
   .stage { width: calc(100% - 2 * var(--m)); margin: 0 auto; }
 }
 
