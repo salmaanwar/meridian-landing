@@ -10,24 +10,62 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   document.addEventListener("click", (e) => { if (!e.target.closest(".nav-right")) setMenu(false); });
 
-  // S2 language switch (draft AR / FIL copy, see UNKNOWNS U-002)
-  const copy = {
-    en: { eyebrow: "Housekeeping software for international hotels", title: "Every room ready. In every language.",
-      body: "Meridian gives each housekeeper their next room, a picture checklist and the guest's notes — in their own language, even with no signal. Your PMS keeps it all in step.",
-      cta: "Start free trial", cta2: "Try the housekeeper app", trust: "30 days free · No credit card · Set up in a day" },
-    ar: { eyebrow: "برنامج تدبير الغرف للفنادق الدولية", title: "كل غرفة جاهزة. بكل لغة.",
-      body: "يعطي Meridian كل عامل نظافة غرفته التالية، وقائمة مهام بالصور، وملاحظات الضيف — بلغته، حتى بدون إشارة. ونظام إدارة الفندق يبقي كل شيء متزامنًا.",
-      cta: "ابدأ التجربة المجانية", cta2: "جرّب تطبيق تدبير الغرف", trust: "30 يومًا مجانًا · بدون بطاقة ائتمان · جاهز في يوم واحد" },
-    fil: { eyebrow: "Housekeeping software para sa mga internasyonal na hotel", title: "Handa ang bawat kuwarto. Sa bawat wika.",
-      body: "Binibigay ng Meridian sa bawat housekeeper ang susunod na kuwarto, checklist na may larawan at mga tala ng bisita — sa sarili nilang wika, kahit walang signal.",
-      cta: "Simulan ang libreng trial", cta2: "Subukan ang housekeeper app", trust: "30 araw na libre · Walang credit card · Handa sa isang araw" },
-    fr: { title: "Chaque chambre prête. Dans chaque langue.", cta2: "Essayer l'appli des équipes d'étage" },
-    de: { title: "Jedes Zimmer bereit. In jeder Sprache.", cta2: "Die Housekeeping-App testen" },
-    ko: { title: "모든 객실 준비 완료. 모든 언어로.", cta2: "하우스키퍼 앱 체험하기" },
+  // Site language: every text node, alt and aria-label is swapped from window.MERIDIAN_I18N (built from tools-i18n/strings.txt).
+  // English is the source. A MutationObserver translates text that scripts write later (map, portal, inspection, form errors).
+  const DICT = window.MERIDIAN_I18N || {};
+  const LANGS = ["en", "ar", "fil", "fr", "de", "ko"];
+  const SKIP = "script,style,noscript,[data-noi18n],.cursor,.lsel,.wordmark,.brands,.greet,.map-svg,.cl-lang";
+  const ATTRS = ["alt", "aria-label", "placeholder", "title"];
+  let lang = "en";
+  const origText = new WeakMap(), setText = new WeakMap(), origAttr = new WeakMap(), setAttr = new WeakMap();
+  const pats = {};
+  const patterns = (l) => pats[l] || (pats[l] = Object.keys(DICT[l] || {}).filter((k) => k.includes("{")).map((k) => {
+    const order = [...k.matchAll(/\{#?(\d)\}/g)].map((m) => m[1]);
+    const rx = new RegExp("^" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{#\d\\\}/g, "(\\d+)").replace(/\\\{\d\\\}/g, "(.+?)") + "$");
+    return [rx, order, DICT[l][k].replace(/\{#(\d)\}/g, "{$1}")];
+  }));
+  const tr = (s) => {
+    if (lang === "en" || !s) return s;
+    const key = s.replace(/\s+/g, " ").trim(); if (!key) return s;
+    const d = DICT[lang] || {}; let v = d[key];
+    if (v == null) for (const [rx, order, out] of patterns(lang)) { const m = key.match(rx); if (m) { v = out; order.forEach((n, i) => { v = v.replace("{" + n + "}", tr(m[i + 1])); }); break; } }
+    if (v == null) return s;
+    return s.match(/^\s*/)[0] + v + s.match(/\s*$/)[0];
   };
-  // shared language dropdown (hero + greeting): button + listbox, arrow keys, Enter, Escape
-  const lselPick = new Map();
-  const lsel = (root, onPick) => {
+  const doText = (n) => {
+    const p = n.parentElement; if (!p || p.closest(SKIP)) return;
+    const en = setText.get(n) === n.data && origText.has(n) ? origText.get(n) : n.data;
+    origText.set(n, en); const out = tr(en); setText.set(n, out); if (out !== n.data) n.data = out;
+  };
+  const doAttrs = (el) => {
+    if (el.closest(SKIP)) return;
+    const o = origAttr.get(el) || {}, s = setAttr.get(el) || {};
+    for (const a of ATTRS) {
+      const cur = el.getAttribute(a); if (cur == null) continue;
+      const en = s[a] === cur && a in o ? o[a] : cur; o[a] = en;
+      const out = tr(en); s[a] = out; if (out !== cur) el.setAttribute(a, out);
+    }
+    origAttr.set(el, o); setAttr.set(el, s);
+  };
+  const applyAll = (root) => {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) doText(n);
+    if (root.matches("[" + ATTRS.join("],[") + "]")) doAttrs(root);
+    root.querySelectorAll("[" + ATTRS.join("],[") + "]").forEach(doAttrs);
+  };
+  const mo = new MutationObserver((list) => {
+    for (const m of list) {
+      if (m.type === "characterData") doText(m.target);
+      else if (m.type === "attributes") doAttrs(m.target);
+      else m.addedNodes.forEach(applyAll);
+    }
+  });
+  const titleEn = document.title;
+
+  // shared language dropdown: button + listbox, arrow keys, Enter, Escape. Every dropdown sets the site language.
+  const sels = [];
+  const lsel = (root) => {
     const btn = root.querySelector(".lsel-btn"), list = root.querySelector(".lsel-list"), cur = root.querySelector(".lsel-cur");
     const opts = [...list.querySelectorAll("[role=option]")];
     let act = 0;
@@ -36,48 +74,71 @@
       btn.setAttribute("aria-expanded", String(v)); list.hidden = !v; root.classList.toggle("open", v);
       if (v) { mark(Math.max(0, opts.findIndex((o) => o.getAttribute("aria-selected") === "true"))); list.focus(); }
     };
-    const choose = (i, silent) => {
+    const show = (code) => {
+      const i = Math.max(0, opts.findIndex((o) => o.dataset.lang === code));
       opts.forEach((o, k) => o.setAttribute("aria-selected", String(k === i)));
-      cur.textContent = opts[i].firstChild.textContent; cur.lang = opts[i].dataset.lang;
-      btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/:.*/, ": " + cur.textContent));
-      if (!silent) onPick(opts[i].dataset.lang, i);
+      cur.textContent = opts[i].firstChild.textContent; cur.lang = code;
+      btn.setAttribute("aria-label", tr("Site language") + ": " + cur.textContent);
+      list.setAttribute("aria-label", tr("Site language"));
+      const more = list.querySelector(".lsel-more"); if (more) more.textContent = tr("+ 40 more languages");
     };
+    const choose = (i) => { setLang(opts[i].dataset.lang, true); open(false); btn.focus(); };
     btn.addEventListener("click", () => open(list.hidden));
-    opts.forEach((o, i) => { o.addEventListener("click", () => { choose(i); open(false); btn.focus(); }); o.addEventListener("mousemove", () => mark(i)); });
+    opts.forEach((o, i) => { o.addEventListener("click", () => choose(i)); o.addEventListener("mousemove", () => mark(i)); });
     list.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(opts.length - 1, act + 1)); }
       else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(0, act - 1)); }
       else if (e.key === "Home") { e.preventDefault(); mark(0); }
       else if (e.key === "End") { e.preventDefault(); mark(opts.length - 1); }
-      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(act); open(false); btn.focus(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(act); }
       else if (e.key === "Escape" || e.key === "Tab") { open(false); if (e.key === "Escape") btn.focus(); }
     });
     document.addEventListener("click", (e) => { if (!root.contains(e.target)) open(false); });
-    lselPick.set(root, choose);
+    sels.push({ root, show });
   };
 
-  const heroCopy = document.getElementById("hero-copy");
-  lsel(document.querySelector(".lsel-hero"), (l) => {
-    heroCopy.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = copy[l][el.dataset.i18n]; });
-    heroCopy.lang = l; heroCopy.dir = l === "ar" ? "rtl" : "ltr";
-  });
-
-  // language section: greeting cycles through the languages every 3s until the user picks one
-  const G = [["English", "Good morning, Joy", "ltr", "en"], ["العربية", "صباح الخير، جوي", "rtl", "ar"], ["Filipino", "Magandang umaga, Joy", "ltr", "fil"],
-    ["Français", "Bonjour, Joy", "ltr", "fr"], ["Deutsch", "Guten Morgen, Joy", "ltr", "de"], ["한국어", "좋은 아침이에요, 조이", "ltr", "ko"]];
+  // language section greeting: cycles through the languages until a language is chosen, then follows the site language
+  const G = { en: ["English", "Good morning, Joy"], ar: ["العربية", "صباح الخير، جوي"], fil: ["Filipino", "Magandang umaga, Joy"],
+    fr: ["Français", "Bonjour, Joy"], de: ["Deutsch", "Guten Morgen, Joy"], ko: ["한국어", "좋은 아침이에요, 조이"] };
   const gBox = document.getElementById("greet"), gTxt = document.getElementById("greet-text"), gLang = document.getElementById("greet-lang");
-  const gSel = document.querySelector(".lsel-greet");
   let gi = 0, gAuto = !reduce.matches;
-  const setG = (i) => {
-    gi = i; gTxt.classList.add("out");
-    setTimeout(() => {
-      const [l, t, d, code] = G[i]; gLang.textContent = l; gTxt.textContent = t; gBox.dir = d; gTxt.lang = code;
-      gTxt.classList.remove("out");
-    }, 300);
+  const setG = (code) => {
+    if (!gTxt) return; gi = LANGS.indexOf(code); gTxt.classList.add("out");
+    setTimeout(() => { gLang.textContent = G[code][0]; gTxt.textContent = G[code][1]; gBox.dir = code === "ar" ? "rtl" : "ltr"; gTxt.lang = code; gTxt.classList.remove("out"); }, 300);
   };
-  if (gSel) {
-    lsel(gSel, (code, i) => { gAuto = false; setG(i); });
-    setInterval(() => { if (gAuto && !document.hidden && !gSel.classList.contains("open")) { const n = (gi + 1) % G.length; setG(n); lselPick.get(gSel)(n, true); } }, 3000);
+  if (gTxt) setInterval(() => { if (gAuto && !document.hidden) setG(LANGS[(gi + 1) % LANGS.length]); }, 3000);
+
+  const setLang = (code, chosen) => {
+    if (!LANGS.includes(code)) code = "en";
+    lang = code;
+    document.documentElement.lang = code; document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+    mo.disconnect();
+    applyAll(document.body); document.title = tr(titleEn);
+    if (code !== "en") mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    sels.forEach((s) => s.show(code));
+    if (chosen) { gAuto = false; setG(code); try { localStorage.setItem("meridian-lang", code); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent("langchange", { detail: code }));
+  };
+  document.querySelectorAll(".lsel").forEach(lsel);
+  window.MeridianLang = { set: setLang, tr, get: () => lang };
+
+  // custom cursor: orange circle, eased follow; grows over links, buttons and photos; native cursor kept in text fields
+  const cur = document.getElementById("cursor");
+  if (cur && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.documentElement.classList.add("has-cursor");
+    let x = -100, y = -100, cx = x, cy = y;
+    addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("on");
+      const t = e.target.closest("input, textarea");
+      cur.style.visibility = t ? "hidden" : "";
+      const lab = e.target.closest("[data-cursor]");
+      cur.textContent = lab ? tr(lab.dataset.cursor) : "";
+      cur.classList.toggle("label", !!lab);
+      cur.classList.toggle("big", !lab && !!e.target.closest("a, button, summary, select, .tile, .stage, .hero-slides, .try-card"));
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => cur.classList.remove("on"));
+    const k = reduce.matches ? 1 : 0.22;
+    const loop = () => { cx += (x - cx) * k; cy += (y - cy) * k; cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loop); };
+    loop();
   }
 
   // S2 hero photo series: crossfade every 5s, paused with reduced motion or when the tab is hidden
@@ -254,8 +315,7 @@
 
   // inbox quick replies
   document.querySelectorAll(".replies button").forEach((b) => b.addEventListener("click", () => {
-    b.parentElement.querySelectorAll("button").forEach((x) => { x.classList.remove("sent"); x.textContent = x.textContent.replace(" ✓", ""); });
-    b.classList.add("sent"); b.textContent += " ✓";
+    b.parentElement.querySelectorAll("button").forEach((x) => x.classList.toggle("sent", x === b));
   }));
 
   // inspection: switch between a pass (92) and a fix (84)
@@ -274,4 +334,11 @@
   };
   ipBtns.forEach((b) => b.addEventListener("click", () => showR(b.dataset.r)));
   if (ipBtns.length) showR("pass");
+})();
+
+// apply the saved or linked language once every section has rendered its text
+(() => {
+  let code = new URLSearchParams(location.search).get("lang");
+  try { code = code || localStorage.getItem("meridian-lang"); } catch (e) {}
+  if (code && code !== "en" && window.MeridianLang) window.MeridianLang.set(code, true);
 })();
