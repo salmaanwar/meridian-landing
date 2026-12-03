@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=51">
+<link rel="stylesheet" href="styles.css?v=55">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -24,6 +24,7 @@
       <a href="#product">Product</a>
       <a href="#notes">Guest notes</a>
       <a href="#chains">For chains</a>
+      <a href="#supervisors">For supervisors</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary" href="#trial"><span class="long">Start free trial</span><span aria-hidden="true">→</span></a>
@@ -239,6 +240,115 @@
   </div>
 </section>
 
+<!-- S10 · Supervisor portal: live dashboard mockup, tabs Floor / Team / Inbox / Inspect -->
+<section class="sec screen sup-sec" id="supervisors" aria-labelledby="sup-title">
+  <div class="wrap sup-layout">
+    <div class="sup-side">
+      <h2 class="h2" id="sup-title">Supervisors get their own portal.</h2>
+      <p class="sup-lead">Every room and every housekeeper on one screen. It updates as your team works, so nobody has to ask on the radio.</p>
+      <div class="sup-tabs" role="tablist" aria-label="Portal views">
+        <button type="button" role="tab" id="st-floor" aria-controls="sp-floor" aria-selected="true"><b>Floor</b><span>Live status of every room</span></button>
+        <button type="button" role="tab" id="st-team" aria-controls="sp-team" aria-selected="false" tabindex="-1"><b>Team</b><span>Who is where, who is on break</span></button>
+        <button type="button" role="tab" id="st-inbox" aria-controls="sp-inbox" aria-selected="false" tabindex="-1"><b>Inbox</b><span>Requests come with the room number</span></button>
+        <button type="button" role="tab" id="st-inspect" aria-controls="sp-inspect" aria-selected="false" tabindex="-1"><b>Inspect</b><span>Rooms waiting for you</span></button>
+      </div>
+    </div>
+
+    <div class="portal" aria-label="Supervisor portal preview">
+      <div class="pt-chrome" aria-hidden="true"><i></i><i></i><i></i><span>meridian.app/supervisor</span></div>
+      <div class="pt-body">
+        <nav class="pt-nav" aria-hidden="true">
+          <img src="media/logo-mark.svg" alt="" width="20" height="22">
+          <span data-v="floor" class="on">Floor</span><span data-v="team">Team</span><span data-v="inbox">Inbox<em>3</em></span><span data-v="inspect">Inspect<em id="pt-insp-n">3</em></span>
+        </nav>
+        <div class="pt-main">
+          <div class="pt-top"><b>Floor 4 · Morning shift</b><span class="pt-live"><i aria-hidden="true"></i>Live · <span id="pt-clock">09:42</span></span></div>
+
+          <div class="pt-panel" role="tabpanel" id="sp-floor" aria-labelledby="st-floor">
+            <ul class="pt-count" aria-label="Rooms by status">
+              <li class="s-dirty"><b id="pc-dirty">0</b>To clean</li><li class="s-clean"><b id="pc-clean">0</b>Cleaning</li><li class="s-insp"><b id="pc-insp">0</b>To inspect</li><li class="s-ready"><b id="pc-ready">0</b>Ready</li><li class="s-ooo"><b id="pc-ooo">0</b>Out of order</li>
+            </ul>
+            <div class="pt-floor">
+              <div class="pt-grid" id="pt-grid" aria-label="Rooms 401 to 424"></div>
+              <aside class="pt-needs" aria-label="Needs you">
+                <h3>Needs you</h3>
+                <p><span class="dot urgent"></span><b>418 is urgent</b>Reception · guest arrives 11:00</p>
+                <p><span class="dot"></span><b>Joy needs towels</b>Room 412 · 2 min ago</p>
+                <p><span class="dot"></span><b>Aisha is on break</b>Prayer · back 09:55</p>
+              </aside>
+            </div>
+          </div>
+
+          <div class="pt-panel" role="tabpanel" id="sp-team" aria-labelledby="st-team" hidden>
+            <ul class="pt-team">
+              <li><span class="av">JR</span><b>Joy Reyes<small>Filipino</small></b><span class="tm-st s-clean">Cleaning 412</span><span class="bar"><i style="width:55%"></i></span><span class="n">6 of 11</span></li>
+              <li><span class="av">MS</span><b>Maria Santos<small>Filipino</small></b><span class="tm-st s-clean">Cleaning 405</span><span class="bar"><i style="width:64%"></i></span><span class="n">7 of 11</span></li>
+              <li><span class="av">AK</span><b>Aisha Khan<small>Arabic</small></b><span class="tm-st s-break">On break · prayer</span><span class="bar"><i style="width:40%"></i></span><span class="n">4 of 10</span></li>
+              <li><span class="av">NP</span><b>Nimal Perera<small>Sinhala</small></b><span class="tm-st s-clean">Cleaning 419</span><span class="bar"><i style="width:50%"></i></span><span class="n">5 of 10</span></li>
+              <li><span class="av">FA</span><b>Fatima Ali<small>Urdu</small></b><span class="tm-st s-insp">Waiting · 421 to inspect</span><span class="bar"><i style="width:73%"></i></span><span class="n">8 of 11</span></li>
+            </ul>
+          </div>
+
+          <div class="pt-panel" role="tabpanel" id="sp-inbox" aria-labelledby="st-inbox" hidden>
+            <ul class="pt-inbox">
+              <li><span class="av">JR</span><div><b>Joy · Room 412</b><p>🧺 Need towels</p></div><span class="replies"><button type="button">👍 Coming, 5 min</button><button type="button">Send a runner</button></span></li>
+              <li><span class="av rc">RC</span><div><b>Reception · Room 418</b><p>⚡ Urgent: guest arrives at 11:00</p></div><span class="replies"><button type="button">Give it to Maria</button><button type="button">I'll check</button></span></li>
+              <li><span class="av">NP</span><div><b>Nimal · Room 407</b><p>🔧 Bedside lamp is broken · photo attached</p></div><span class="replies"><button type="button">Send to maintenance</button></span></li>
+            </ul>
+          </div>
+
+          <div class="pt-panel" role="tabpanel" id="sp-inspect" aria-labelledby="st-inspect" hidden>
+            <ul class="pt-insp">
+              <li><b>409</b><span>Departure · double<small>Cleaned by Maria · 09:12</small></span><a href="#inspect">Inspect</a></li>
+              <li><b>412</b><span>Departure · twin · VIP<small>Cleaned by Joy · 09:48</small></span><a href="#inspect">Inspect</a></li>
+              <li><b>421</b><span>Stay-over · king<small>Cleaned by Fatima · 09:51</small></span><a href="#inspect">Inspect</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S10b · Inspection: tap items to fail them, score decides Ready or send back -->
+<section class="sec alt screen insp-sec" id="inspect" aria-labelledby="insp-title">
+  <div class="wrap insp-layout">
+    <div class="insp-side">
+      <h2 class="h2" id="insp-title">Inspect a room in two minutes.</h2>
+      <p class="sup-lead">Go through the checklist on your phone. If something isn't right, tap it and take a photo.</p>
+      <ul class="insp-rules">
+        <li><b class="g">90 or more</b>The room goes to Ready. Reception sees it straight away.</li>
+        <li><b class="r">Under 90</b>It goes back to the housekeeper with your photos.</li>
+        <li><b>Re-check</b>They fix only what failed. You check only that.</li>
+      </ul>
+    </div>
+
+    <div class="insp-demo">
+      <div class="insp-card">
+        <div class="ic-head"><div><b>Inspect 412</b><span>Departure · twin · cleaned by Joy</span></div><div class="score" id="insp-score" aria-live="polite"><b>92</b><span>/100</span></div></div>
+        <p class="ic-hint">Tap a line to mark it as failed</p>
+        <ul class="ic-list" id="insp-list">
+          <li><button type="button" data-w="15" aria-pressed="false">Bed made, corners tight<span class="pts">15</span></button></li>
+          <li><button type="button" data-w="20" aria-pressed="false">Bathroom clean and dry<span class="pts">20</span></button></li>
+          <li><button type="button" data-w="12" aria-pressed="false">Floor and under the bed<span class="pts">12</span></button></li>
+          <li><button type="button" data-w="10" aria-pressed="false">Surfaces dusted<span class="pts">10</span></button></li>
+          <li><button type="button" data-w="10" aria-pressed="false">Minibar restocked<span class="pts">10</span></button></li>
+          <li><button type="button" data-w="9" aria-pressed="false">Amenities in place<span class="pts">9</span></button></li>
+          <li><button type="button" data-w="8" aria-pressed="true">Mirrors and glass<span class="pts">8</span></button></li>
+          <li><button type="button" data-w="6" aria-pressed="false">Bin empty, room smells fresh<span class="pts">6</span></button></li>
+          <li><button type="button" data-w="10" aria-pressed="false">Guest notes followed<span class="pts">10</span></button></li>
+        </ul>
+        <button type="button" class="btn ic-go" id="insp-go">Pass · 412 is ready</button>
+      </div>
+
+      <div class="insp-out" id="insp-out" aria-live="polite">
+        <p class="io-label">What Joy sees</p>
+        <div class="io-note" id="io-note"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- S11 · Try it now: first shift in 30 seconds -->
 <section class="sec wrap screen try-sec" id="try" aria-labelledby="try-title">
   <div class="try2">
@@ -318,12 +428,12 @@
       <p class="lead">Housekeeping for international hotels.</p>
       <p class="small-print">© 2026 Meridian. A concept by Salma at Trianglz.</p>
     </div>
-    <nav aria-label="Footer"><a href="#product">Product</a><a href="#notes">Guest notes</a><a href="#chains">For chains</a><a href="#faq">FAQ</a><a href="#try">Try the app</a></nav>
+    <nav aria-label="Footer"><a href="#product">Product</a><a href="#notes">Guest notes</a><a href="#chains">For chains</a><a href="#supervisors">For supervisors</a><a href="#faq">FAQ</a><a href="#try">Try the app</a></nav>
   </div>
   <p class="wordmark" aria-hidden="true">Meridian</p>
 </footer>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<script src="main.js?v=19"></script>
+<script src="main.js?v=21"></script>
 </body>
 </html>

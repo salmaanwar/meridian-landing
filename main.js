@@ -176,3 +176,91 @@
     form.hidden = true; const s = document.getElementById("success"); s.classList.add("show"); s.focus();
   });
 })();
+
+// S10 supervisor portal: tabs + live floor simulation; S10b inspection scoring
+(() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const $ = (id) => document.getElementById(id);
+  const tabs = [...document.querySelectorAll(".sup-tabs [role=tab]")];
+  const navs = [...document.querySelectorAll(".pt-nav [data-v]")];
+  let userPicked = false;
+  const select = (t, focus) => {
+    tabs.forEach((b) => {
+      const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      $(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    const v = t.id.slice(3); navs.forEach((n) => n.classList.toggle("on", n.dataset.v === v));
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { userPicked = true; select(t); });
+    t.addEventListener("keydown", (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); userPicked = true; select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  // floor 4: rooms 401-424
+  const WHO = ["JR", "MS", "AK", "NP", "FA"];
+  const LABEL = { dirty: "To clean", clean: "Cleaning", insp: "To inspect", ready: "Ready", ooo: "Out of order" };
+  const start = "ready ready insp clean dirty ready dirty ready insp clean dirty ready ready dirty clean dirty ooo dirty clean ready insp ready dirty clean".split(" ");
+  const grid = $("pt-grid");
+  const rooms = start.map((s, i) => {
+    const el = document.createElement("div"); const n = 401 + i;
+    el.innerHTML = `<b>${n}</b><span class="who">${s === "ooo" ? "" : WHO[i % 5]}</span><small></small>`;
+    if (n === 418) el.classList.add("urgent");
+    grid.appendChild(el); return { el, s, n };
+  });
+  const paint = (r) => { r.el.className = "room-t s-" + r.s + (r.n === 418 ? " urgent" : ""); r.el.querySelector("small").textContent = LABEL[r.s]; r.el.setAttribute("aria-label", `${r.n}: ${LABEL[r.s]}`); };
+  const count = () => {
+    for (const k of Object.keys(LABEL)) $("pc-" + k).textContent = rooms.filter((r) => r.s === k).length;
+    $("pt-insp-n").textContent = rooms.filter((r) => r.s === "insp").length;
+  };
+  rooms.forEach(paint); count();
+
+  const NEXT = { dirty: "clean", clean: "insp", insp: "ready" };
+  let mins = 9 * 60 + 42;
+  const tick = () => {
+    const movable = rooms.filter((r) => NEXT[r.s]);
+    if (!movable.length) { rooms.forEach((r) => { if (r.s !== "ooo") r.s = start[r.n - 401] === "ooo" ? "ooo" : start[r.n - 401]; paint(r); }); count(); return; }
+    const r = movable[Math.floor(Math.random() * movable.length)];
+    r.s = NEXT[r.s]; paint(r); count();
+    r.el.classList.remove("flash"); void r.el.offsetWidth; r.el.classList.add("flash");
+    mins += 2; $("pt-clock").textContent = `${String(Math.floor(mins / 60) % 24).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
+  };
+  let timer = null;
+  const sec = document.querySelector(".sup-sec");
+  if (!reduce.matches && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) timer = setInterval(tick, 2200);
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }, { threshold: 0.3 }).observe(sec);
+  }
+
+  // inbox quick replies
+  document.querySelectorAll(".replies button").forEach((b) => b.addEventListener("click", () => {
+    b.parentElement.querySelectorAll("button").forEach((x) => { x.classList.remove("sent"); x.textContent = x.textContent.replace(" ✓", ""); });
+    b.classList.add("sent"); b.textContent += " ✓";
+  }));
+
+  // inspection
+  const items = [...document.querySelectorAll("#insp-list button")];
+  const score = $("insp-score"), go = $("insp-go"), note = $("io-note");
+  const render = (pop) => {
+    const failed = items.filter((b) => b.getAttribute("aria-pressed") === "true");
+    const pts = 100 - failed.reduce((a, b) => a + +b.dataset.w, 0);
+    const pass = pts >= 90;
+    score.querySelector("b").textContent = pts; score.classList.toggle("low", !pass);
+    go.textContent = pass ? "Pass · 412 is ready" : `Send back to Joy · ${failed.length} ${failed.length === 1 ? "item" : "items"}`;
+    go.classList.toggle("is-back", !pass);
+    note.classList.toggle("is-back", !pass);
+    const name = (b) => b.firstChild.textContent.trim();
+    note.innerHTML = pass
+      ? `<h4><i>✓</i>412 passed · ${pts}/100</h4><p>${failed.length ? "Small note: " + failed.map(name).join(", ").toLowerCase() + "." : "Nothing to fix. Nice work."}</p><div class="io-ready">● Reception: 412 is ready</div>`
+      : `<h4><i>!</i>412 needs a fix · ${pts}/100</h4><p>Fix only these, then send it back:</p><ul class="io-items">${failed.map((b) => `<li><span class="ph">📷</span>${name(b)}</li>`).join("")}</ul><div class="io-fix">Fixed · send for re-check</div>`;
+    if (pop && !reduce.matches) { note.classList.remove("pop"); void note.offsetWidth; note.classList.add("pop"); }
+  };
+  items.forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); render(false); }));
+  go.addEventListener("click", () => render(true));
+  render(false);
+})();
