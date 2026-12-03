@@ -38,7 +38,10 @@
     addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("on");
       const t = e.target.closest("input, textarea");
       cur.style.visibility = t ? "hidden" : "";
-      cur.classList.toggle("big", !!e.target.closest("a, button, summary, select, .tile, .stage, .hero-slides, .try-card"));
+      const lab = e.target.closest("[data-cursor]");
+      cur.textContent = lab ? lab.dataset.cursor : "";
+      cur.classList.toggle("label", !!lab);
+      cur.classList.toggle("big", !lab && !!e.target.closest("a, button, summary, select, .tile, .stage, .hero-slides, .try-card"));
     }, { passive: true });
     document.addEventListener("mouseleave", () => cur.classList.remove("on"));
     const k = reduce.matches ? 1 : 0.22;

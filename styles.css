@@ -151,7 +151,6 @@ a { color: inherit; }
 .b-caps { font-size: 22px; font-weight: 700; letter-spacing: .22em; }
 .b-serif { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 400; letter-spacing: .01em; }
 .b-bold { font-size: 32px; font-weight: 800; letter-spacing: -0.04em; }
-.brands-note { margin: min(24px, 3.4vh) 0 0; font-size: 11px; color: #9a9a9a; }
 @keyframes marquee { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .marquee { flex-wrap: wrap; justify-content: center; -webkit-mask: none; mask: none; } .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; row-gap: 20px; padding-inline: var(--m); } .marquee-track[aria-hidden] { display: none; } }
 /* S4 at a glance */
@@ -249,25 +248,26 @@ a { color: inherit; }
 .hangers li:nth-child(3n) .hanger { animation-duration: 5.6s; animation-delay: -2.8s; }
 .hanger:hover, .hanger:focus-visible, .hanger[aria-pressed="true"] { animation-play-state: paused; }
 .hanger:focus-visible { outline: none; }
-.hanger:focus-visible .face { box-shadow: inset 0 0 0 3px var(--brand); }
 @keyframes hanger-sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
 .hanger .inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .75s var(--ease); }
 .hanger { position: relative; }
 .hanger:hover .inner { transform: rotateY(-8deg); }
 .hanger[aria-pressed="true"] .inner { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; border-radius: 18px 18px 14px 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; padding: 58px 14px 14px;
+.face { position: absolute; inset: 0; border-radius: 16px 16px 10px 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; padding: 58px 14px 14px; color: var(--ink);
+  --paper: #f6f1e6;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle at 50% 28px, rgba(60,40,20,.28) 12.5px, rgba(60,40,20,0) 16px), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), linear-gradient(165deg, rgba(255,255,255,.7), rgba(255,255,255,0) 35%, rgba(0,0,0,0) 70%, rgba(110,80,40,.12));
+  box-shadow: inset 0 0 0 1px rgba(120,95,60,.12);
   -webkit-mask: radial-gradient(circle at 50% 28px, transparent 12px, #000 13px); mask: radial-gradient(circle at 50% 28px, transparent 12px, #000 13px); }
-.front .ic { font-size: 34px; line-height: 1; }
-.front .t { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 14px; }
-.front .room { font-size: 12px; opacity: .7; margin-top: 6px; }
-.front .hint { margin-top: auto; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .65; }
-.hg1 .front { background: #f4efe6; color: var(--ink); }
-.hg2 .front { background: var(--brand); color: #fff; }
-.hg3 .front { background: #f3d9cf; color: var(--ink); }
-.hg4 .front { background: var(--brand-100); color: var(--ink); }
-.hg5 .front { background: #2c4a55; color: #fff; }
-.hg6 .front { background: #fff; color: var(--ink); }
-.back { transform: rotateY(180deg); background: #fff; color: var(--ink); gap: 8px; }
+.hanger:focus-visible .face { box-shadow: inset 0 0 0 3px var(--brand); }
+.hangers li { filter: drop-shadow(0 12px 14px rgba(0,0,0,.35)) drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.front .ic { width: 72px; height: 72px; margin: -4px 0 0 -6px; }
+.front .t { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-top: 10px; }
+.front .room { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.front .hint { margin-top: auto; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .front .hint { visibility: hidden; } }
+.hg2 .face { --paper: #f3ede0; } .hg3 .face { --paper: #f8f3ea; } .hg4 .face { --paper: #f1ece2; } .hg5 .face { --paper: #f6f0e3; } .hg6 .face { --paper: #f9f5ec; }
+.back { transform: rotateY(180deg); gap: 8px; background-image: radial-gradient(circle at 50% 28px, rgba(60,40,20,.28) 12.5px, rgba(60,40,20,0) 16px), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), repeating-linear-gradient(to bottom, transparent 0 21px, rgba(14,116,144,.13) 21px 22px); background-position: 0 0, 0 0, 0 70px; }
 .back .t { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
 .back .r { font-size: 13px; line-height: 1.35; color: var(--ink-2); }
 .back .r b { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1px; }
@@ -419,6 +419,8 @@ form .btn { grid-column: 1 / -1; justify-content: center; min-height: 54px; marg
 .cursor { position: fixed; left: 0; top: 0; z-index: 1002; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #f06e00; pointer-events: none; opacity: 0; transition: width .25s ease, height .25s ease, margin .25s ease, opacity .2s ease, background-color .25s ease; will-change: transform; }
 .cursor.on { opacity: 1; }
 .cursor.big { width: 52px; height: 52px; margin: -26px 0 0 -26px; background: rgba(240,110,0,.85); }
+.cursor { display: grid; place-items: center; color: #fff; font: 600 0px/1 var(--font); letter-spacing: .02em; overflow: hidden; }
+.cursor.label { width: 76px; height: 76px; margin: -38px 0 0 -38px; background: #f06e00; font-size: 14px; }
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor summary, html.has-cursor select, html.has-cursor label { cursor: none; }
 }
