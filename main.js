@@ -77,6 +77,18 @@
     if (en.isIntersecting && !reduce.matches) v.play().catch(() => {}); else v.pause();
   }, { threshold: 0.25 }).observe(document.getElementById("stage"));
 
+  // S8 door hangers: click flips; first one turns over once when the section appears
+  const hangers = [...document.querySelectorAll(".hanger")];
+  hangers.forEach(h => h.addEventListener("click", () => h.setAttribute("aria-pressed", String(h.getAttribute("aria-pressed") !== "true"))));
+  if (hangers.length && !reduce.matches) {
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return; io.disconnect();
+      const h = hangers[0];
+      setTimeout(() => { if (h.getAttribute("aria-pressed") === "false") { h.setAttribute("aria-pressed", "true"); setTimeout(() => { if (!h.matches(":hover, :focus")) h.setAttribute("aria-pressed", "false"); }, 2600); } }, 900);
+    }, { threshold: 0.5 });
+    io.observe(document.getElementById("notes"));
+  }
+
   // S7 shift: linear scroll-linked horizontal track (curve unresolved, U-007)
   const wrap = document.getElementById("shift-track-wrap"), track = document.getElementById("track");
   const dots = [...document.querySelectorAll(".dots i")];
