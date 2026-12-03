@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=42">
+<link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -35,11 +35,11 @@
 <!-- S2 · Hero -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-slides" id="hero-slides" aria-hidden="true">
-    <img class="slide on" src="media/hero-1.webp" alt="" data-cap="Room 412 · Ready · 10:40" fetchpriority="high">
-    <img class="slide" src="media/hero-2.webp" alt="" data-cap="Room 418 · Cleaning · 11:05" loading="lazy">
-    <img class="slide" src="media/hero-3.webp" alt="" data-cap="Floor 4 · Cart restocked · 07:30" loading="lazy">
-    <img class="slide" src="media/hero-4.webp" alt="" data-cap="Linen room · 120 towels in · 06:50" loading="lazy">
-    <img class="slide" src="media/hero-5.webp" alt="" data-cap="Room 420 · Inspected · 12:15" loading="lazy">
+    <img class="slide on" src="media/hero-1.webp" alt="" fetchpriority="high">
+    <img class="slide" src="media/hero-2.webp" alt="" loading="lazy">
+    <img class="slide" src="media/hero-3.webp" alt="" loading="lazy">
+    <img class="slide" src="media/hero-4.webp" alt="" loading="lazy">
+    <img class="slide" src="media/hero-5.webp" alt="" loading="lazy">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy" id="hero-copy">
@@ -48,7 +48,6 @@
   </div>
   <p class="wordmark hero-word" aria-hidden="true">Meridian</p>
   <div class="hero-side">
-    <p class="hero-cap" id="hero-cap" aria-live="off">Room 412 · Ready · 10:40</p>
     <div class="lang-switch" role="group" aria-label="Show this headline in">
       <button type="button" data-lang="en" aria-pressed="true">English</button>
       <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
@@ -255,18 +254,24 @@
   </div>
 </section>
 
-<!-- S12 · FAQ -->
-<section class="sec alt screen" id="faq" aria-labelledby="faq-title">
-  <div class="wrap grid">
-    <h2 class="h2 c-1-4" id="faq-title">Questions managers ask us</h2>
-    <div class="c-6-12 faq">
-      <details><summary>What do I get in the free trial?</summary><p>30 days on one property: every room, unlimited housekeepers and supervisors, all languages. No credit card.</p></details>
-      <details><summary>Do my housekeepers need their own phones?</summary><p>No. They can use their own phone with face unlock, or a shared cart tablet with a 4-digit PIN.</p></details>
-      <details><summary>Which languages are included?</summary><p>English, Arabic (right to left) and Filipino today. Tell us which languages your team speaks and we'll add them.</p></details>
-      <details><summary>How do you connect to our PMS?</summary><p>We start you on demo rooms on day one, then connect your PMS during the first week. Oracle OPERA comes first.</p></details>
-      <details><summary>What happens with no signal?</summary><p>The app keeps working. Updates wait on the device and sync when the signal is back.</p></details>
-      <details><summary>How is guest privacy protected?</summary><p>Privacy-flagged rooms hide the guest's name and block photos. Guest notes come only from the guest's own requests.</p></details>
-      <details><summary>How much does it cost after the trial?</summary><p>A simple price per room, per month. We'll share it before your trial ends — no surprise invoice.</p></details>
+<!-- S12 · FAQ: photo with glass panel -->
+<section class="sec screen faq-sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="faq-stage">
+      <img class="faq-photo" src="media/faq-room.webp" alt="A housekeeper smooths a white duvet in a hotel room." width="1800" height="1005" loading="lazy">
+      <div class="faq-panel">
+        <h2 class="faq-title" id="faq-title">Questions managers ask us</h2>
+        <div class="faq">
+        <details name="faq" open><summary>What do I get in the free trial?</summary><p>30 days on one property: every room, unlimited housekeepers and supervisors, all languages. No credit card.</p></details>
+        <details name="faq"><summary>Do my housekeepers need their own phones?</summary><p>No. They can use their own phone with face unlock, or a shared cart tablet with a 4-digit PIN.</p></details>
+        <details name="faq"><summary>Which languages are included?</summary><p>English, Arabic (right to left) and Filipino today. Tell us which languages your team speaks and we'll add them.</p></details>
+        <details name="faq"><summary>How do you connect to our PMS?</summary><p>We start you on demo rooms on day one, then connect your PMS during the first week. Oracle OPERA comes first.</p></details>
+        <details name="faq"><summary>What happens with no signal?</summary><p>The app keeps working. Updates wait on the device and sync when the signal is back.</p></details>
+        <details name="faq"><summary>How is guest privacy protected?</summary><p>Privacy-flagged rooms hide the guest's name and block photos. Guest notes come only from the guest's own requests.</p></details>
+        <details name="faq"><summary>How much does it cost after the trial?</summary><p>A simple price per room, per month. We'll share it before your trial ends — no surprise invoice.</p></details>
+        </div>
+        <p class="faq-more">My question is not here. <a class="faq-contact" href="#trial">Contact us <span aria-hidden="true">↗</span></a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -313,6 +318,6 @@
 </footer>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<script src="main.js?v=16"></script>
+<script src="main.js?v=17"></script>
 </body>
 </html>

@@ -66,11 +66,11 @@
   if (gBox) setInterval(() => { if (gAuto && !document.hidden) setG((gi + 1) % G.length); }, 3000);
 
   // S2 hero photo series: crossfade every 5s, paused with reduced motion or when the tab is hidden
-  const slides = [...document.querySelectorAll("#hero-slides .slide")], cap = document.getElementById("hero-cap");
+  const slides = [...document.querySelectorAll("#hero-slides .slide")];
   let si = 0;
   const show = (i) => {
     slides[si].classList.remove("on"); si = (i + slides.length) % slides.length;
-    const s = slides[si]; s.loading = "eager"; s.classList.add("on"); cap.textContent = s.dataset.cap;
+    const s = slides[si]; s.loading = "eager"; s.classList.add("on");
   };
   if (!reduce.matches && slides.length > 1) setInterval(() => { if (!document.hidden && scrollY < innerHeight) show(si + 1); }, 5000);
 
