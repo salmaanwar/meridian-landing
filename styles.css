@@ -159,11 +159,13 @@ a { color: inherit; }
 .pain:hover .pain-media img { transform: scale(1.04); }
 .pain-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.35), transparent 60%); }
 .pain-snip { position: absolute; z-index: 1; left: 14px; bottom: 14px; max-width: calc(100% - 28px); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; line-height: 1.35; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 6px 18px -6px rgba(0,0,0,.35); }
-.snip-paper { background: #fbfaf6; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink-2); transform: rotate(-2deg); }
-.snip-paper .row b { display: inline-block; width: 3.2em; }
-.snip-paper { overflow: visible; }
-.snip-paper .stamp { font-size: 10.5px; color: var(--muted); border-bottom: 1px dashed #d9d4c7; padding-bottom: 3px; margin-bottom: 1px; }
-.snip-paper .change { position: absolute; right: -10px; top: -12px; transform: rotate(4deg); background: var(--urgent); color: #fff; font: 600 11px/1 var(--font); padding: 5px 8px; border-radius: 6px; box-shadow: 0 4px 10px -4px rgba(0,0,0,.4); white-space: nowrap; }
+.snip-paper { background: #fff; color: var(--ink-2); gap: 2px; min-width: 250px; }
+.snip-paper .lbl { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.snip-paper .lbl.now { color: var(--urgent); border-top: 1px solid var(--line); padding-top: 5px; margin-top: 4px; }
+.snip-paper .row { font-size: 13px; }
+.snip-paper .row:not(.now) { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.35); }
+.snip-paper .row.now { font-weight: 600; color: var(--urgent); }
+.snip-paper .row b { display: inline-block; width: 2.6em; color: var(--ink); text-decoration: none; }
 .snip-chat { background: #fff; border-radius: 12px 12px 12px 3px; color: var(--ink-2); }
 .snip-chat .meta, .snip-radio .meta { font-size: 10.5px; color: var(--muted); }
 .snip-radio { background: #fff; }
