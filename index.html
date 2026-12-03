@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -98,11 +98,7 @@
 
 <!-- S7 · A shift, start to finish -->
 <section id="shift" aria-labelledby="shift-title">
-  <div class="wrap shift-head grid">
-    <div class="c-7-12">
-      <h2 class="h2" id="shift-title">One room at a time. Always the right one.</h2>
-    </div>
-  </div>
+  <h2 class="sr-only" id="shift-title">A shift, start to finish</h2>
   <div class="shift" id="shift-track-wrap">
     <div class="shift-sticky">
       <div class="track" id="track">
@@ -117,17 +113,28 @@
 </section>
 
 <!-- S5 · The floor today -->
-<section class="sec alt screen" aria-labelledby="floor-title">
-  <div class="wrap grid">
-    <div class="c-1-5">
-      <h2 class="h2" id="floor-title">Your floor runs on paper, radios and a WhatsApp group.</h2>
-    </div>
-    <div class="c-7-12">
-      <div class="scenes scenes-side">
-        <div class="scene"><h3>The room sheet is out of date by 07:15.</h3><p>A late checkout, an early arrival, a VIP upgrade. The paper doesn't know.</p></div>
-        <div class="scene"><h3>Instructions get lost in translation.</h3><p>Your team speaks many languages. The standard operating procedure speaks one.</p></div>
-        <div class="scene"><h3>Reception keeps calling.</h3><p>"Is 412 ready?" Nobody knows until someone walks there.</p></div>
-      </div>
+<section class="sec alt screen floor" aria-labelledby="floor-title">
+  <div class="wrap">
+    <h2 class="h2 floor-title" id="floor-title">Your floor runs on paper, radios and a&nbsp;WhatsApp&nbsp;group.</h2>
+    <div class="pains">
+      <article class="pain">
+        <div class="pain-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><span>The room sheet</span></div>
+        <div class="pain-snip snip-paper" aria-hidden="true"><span class="row"><b>412</b> Departure</span><span class="row stale"><b>305</b> Stayover</span><span class="stamp">Printed 06:30</span></div>
+        <h3>Out of date by 07:15.</h3>
+        <p>A late checkout, an early arrival, a VIP upgrade. The paper doesn't know.</p>
+      </article>
+      <article class="pain">
+        <div class="pain-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>The WhatsApp group</span></div>
+        <div class="pain-snip snip-chat" aria-hidden="true"><span class="bubble">VIP 305 → extra towels + turndown before 4pm, check minibar</span><span class="meta">Seen by 3 of 14</span></div>
+        <h3>Lost in translation.</h3>
+        <p>Your team speaks many languages. The standard operating procedure speaks one.</p>
+      </article>
+      <article class="pain">
+        <div class="pain-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span>The radio</span></div>
+        <div class="pain-snip snip-radio" aria-hidden="true"><span class="quote">“Is 412 ready?”</span><span class="meta">Reception · 4th call today</span></div>
+        <h3>Reception keeps calling.</h3>
+        <p>Nobody knows until someone walks there.</p>
+      </article>
     </div>
   </div>
 </section>
