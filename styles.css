@@ -128,12 +128,9 @@ a { color: inherit; }
 .window-copy { position: absolute; inset-inline-start: var(--m); top: 50%; transform: translateY(-50%); z-index: 5; max-width: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: min(28px, 3.5vh); }
 .window-copy p { font-size: clamp(20px, min(2vw, 3.4vh), 30px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
 .window-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.window-foot { position: absolute; inset: auto var(--m) 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; z-index: 5; }
-.window-foot .scroll { grid-column: 2; font-size: 14px; color: var(--brand); text-align: center; text-decoration: none; }
 .qr { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 14px 10px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; color: var(--ink-2); text-decoration: none; transition: background-color .2s; }
 .qr:hover { background: #f0f0f0; }
 .qr img { width: 70px; height: 70px; }
-.play-toggle { position: absolute; z-index: 6; inset-inline-start: var(--m); bottom: 22px; border: 0; background: var(--bg-alt); border-radius: 999px; min-height: 36px; padding: 0 14px; font: 500 13px var(--font); cursor: pointer; }
 @media (max-width: 1100px) {
   .window { height: auto; padding: 100px 0 140px; display: block; place-items: normal; }
   .window-wrap { position: static; }

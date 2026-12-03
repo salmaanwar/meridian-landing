@@ -72,15 +72,10 @@
   if (!reduce.matches && slides.length > 1) setInterval(() => { if (!document.hidden && scrollY < innerHeight) show(si + 1); }, 5000);
 
   // S3 video window: play only while on screen; no autoplay with reduced motion
-  const v = document.getElementById("room-video"), pt = document.getElementById("play-toggle");
-  let userPaused = reduce.matches;
-  const label = () => { pt.textContent = v.paused ? "Play" : "Pause"; pt.setAttribute("aria-pressed", String(!v.paused)); };
-  pt.addEventListener("click", () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
-  v.addEventListener("play", label); v.addEventListener("pause", label);
+  const v = document.getElementById("room-video");
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!en.isIntersecting) v.pause();
+    if (en.isIntersecting && !reduce.matches) v.play().catch(() => {}); else v.pause();
   }, { threshold: 0.25 }).observe(document.getElementById("stage"));
-  label();
 
   // S7 shift: linear scroll-linked horizontal track (curve unresolved, U-007)
   const wrap = document.getElementById("shift-track-wrap"), track = document.getElementById("track");
