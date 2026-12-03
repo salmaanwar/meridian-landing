@@ -92,6 +92,40 @@
     io.observe(document.getElementById("notes"));
   }
 
+  // S9 chains: live clocks per city + checklist that keeps the group standard and swaps local items
+  const CH = {"cairo": ["Meridian Cairo", "العربية", [["Prayer mat laid out, facing the Qibla", "Local"], ["Bottled water ×4, not tap", "Local"]]], "dubai": ["Meridian Dubai", "العربية · English", [["Arabic coffee and dates set-up", "Local"], ["Blackout curtains drawn by noon", "Local"]]], "manila": ["Meridian Manila", "Filipino", [["Slippers at the door", "Local"], ["Umbrella in the wardrobe", "Local"]]], "tokyo": ["Meridian Tokyo", "日本語", [["Slippers at the door", "Local"], ["Yukata folded on the bed", "Local"]]], "london": ["Meridian London", "English", [["Kettle and tea tray", "Local"], ["UK plug adapter on the desk", "Local"]]]};
+  const cbtn = [...document.querySelectorAll(".clock-btn")];
+  if (cbtn.length) {
+    const loc = document.getElementById("cl-local"), hotel = document.getElementById("cl-hotel"), lang = document.getElementById("cl-lang"), cn = document.getElementById("cl-n"), cc = document.getElementById("cl-city");
+    const pick = (k) => {
+      const [h, l, items] = CH[k];
+      cbtn.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.city === k)));
+      hotel.textContent = h; lang.textContent = l; cn.textContent = items.length; cc.textContent = h.replace("Meridian ", "");
+      loc.innerHTML = items.map(([t, g]) => `<li><span class="tick" aria-hidden="true"></span>${t}<span class="tag">${g}</span></li>`).join("");
+    };
+    let ci = 0, timer = null, userPicked = false;
+    cbtn.forEach((b, i) => b.addEventListener("click", () => { userPicked = true; clearInterval(timer); ci = i; pick(b.dataset.city); }));
+    pick(cbtn[0].dataset.city);
+    const tick = () => {
+      const now = new Date();
+      document.querySelectorAll(".clock").forEach(el => {
+        const p = new Intl.DateTimeFormat("en-GB", { timeZone: el.dataset.tz, hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" }).formatToParts(now);
+        const g = t => +p.find(x => x.type === t).value, H = g("hour"), M = g("minute"), S = g("second");
+        el.querySelector(".hh").style.transform = `rotate(${(H % 12) * 30 + M / 2}deg)`;
+        el.querySelector(".mm").style.transform = `rotate(${M * 6 + S / 10}deg)`;
+        el.querySelector(".ss").style.transform = `rotate(${S * 6}deg)`;
+      });
+      document.querySelectorAll(".clock-btn .time").forEach(el => { el.textContent = new Intl.DateTimeFormat("en-GB", { timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit" }).format(now); });
+    };
+    tick(); setInterval(tick, 1000);
+    if (!reduce.matches) {
+      new IntersectionObserver(([en]) => {
+        clearInterval(timer);
+        if (en.isIntersecting && !userPicked) timer = setInterval(() => { ci = (ci + 1) % cbtn.length; pick(cbtn[ci].dataset.city); }, 3500);
+      }, { threshold: 0.4 }).observe(document.getElementById("chains"));
+    }
+  }
+
   // S7 shift: linear scroll-linked horizontal track (curve unresolved, U-007)
   const wrap = document.getElementById("shift-track-wrap"), track = document.getElementById("track");
   const dots = [...document.querySelectorAll(".dots i")];

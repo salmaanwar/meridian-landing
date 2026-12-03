@@ -290,9 +290,42 @@ a { color: inherit; }
 @media (max-width: 1023px) { .notes { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .notes { grid-template-columns: 1fr; } }
 
-/* S9 chains diagram */
-.chain svg { width: 100%; height: auto; }
-.chain text { font-family: var(--font); }
+/* S9 chains: lobby clock wall + morphing checklist */
+.chains-layout { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 1fr minmax(320px, 440px); gap: clamp(32px, 5vw, 88px); align-items: center; }
+.chains-intro .lead { margin-top: min(18px, 2.4vh); max-width: 32em; }
+.clocks { list-style: none; margin: min(36px, 5vh) 0 0; padding: 0; display: flex; gap: clamp(10px, 1.6vw, 22px); flex-wrap: wrap; }
+.clock-btn { appearance: none; border: 0; background: none; padding: 6px 4px; font: inherit; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; border-radius: 14px; transition: color .25s; }
+.clock { position: relative; width: clamp(54px, min(5.4vw, 11vh), 76px); aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #d9d9d9, 0 6px 14px -8px rgba(0,0,0,.35); transition: box-shadow .3s; }
+.clock::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: repeating-conic-gradient(from -1deg, #bdbdbd 0 2deg, transparent 2deg 30deg); -webkit-mask: radial-gradient(circle, transparent 74%, #000 75%); mask: radial-gradient(circle, transparent 74%, #000 75%); }
+.clock::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--ink); }
+.clock i { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; border-radius: 2px; background: var(--ink); }
+.clock .hh { width: 3px; height: 24%; margin-left: -1.5px; }
+.clock .mm { width: 2px; height: 34%; margin-left: -1px; }
+.clock .ss { width: 1px; height: 38%; margin-left: -.5px; background: #f06e00; }
+.clock-btn .city { font-size: 14px; font-weight: 600; }
+.clock-btn .time { font-size: 12px; font-variant-numeric: tabular-nums; }
+.clock-btn:hover { color: var(--ink); }
+.clock-btn[aria-pressed="true"] { color: var(--ink); }
+.clock-btn[aria-pressed="true"] .clock { box-shadow: inset 0 0 0 3px var(--brand), 0 10px 20px -8px rgba(14,116,144,.55); }
+.clock-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.checklist { background: #fff; border-radius: 20px; padding: min(22px, 3vh) 22px min(18px, 2.4vh); box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 20px 40px -20px rgba(0,0,0,.25); }
+.cl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: min(12px, 1.6vh); border-bottom: 1px solid var(--line); }
+.cl-hotel { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.cl-room { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.cl-lang { font-size: 12px; font-weight: 600; color: var(--brand); background: var(--brand-50); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+.cl-list, .cl-local { list-style: none; margin: 0; padding: 0; }
+.cl-list li, .cl-local li { display: flex; align-items: center; gap: 10px; padding: min(8px, 1.1vh) 0; font-size: 15px; border-bottom: 1px solid var(--line); }
+.tick { flex: none; width: 18px; height: 18px; border-radius: 6px; background: var(--brand) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 13px no-repeat; }
+.tag { margin-inline-start: auto; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cl-local li { background: #fff4ea; margin: 0 -10px; padding-inline: 10px; border-bottom-color: #fde3cc; animation: cl-in .5s var(--ease) both; }
+.cl-local li:nth-child(2) { animation-delay: .08s; }
+.cl-local .tick { background-color: #f06e00; }
+.cl-local .tag { color: #b45309; }
+@keyframes cl-in { from { opacity: 0; transform: translateY(-8px); } }
+.cl-foot { margin: min(12px, 1.6vh) 0 0; font-size: 13px; color: var(--muted); }
+.cl-foot b { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .cl-local li { animation: none; } }
+@media (max-width: 1023px) { .chains-layout { grid-template-columns: 1fr; } .checklist { max-width: 520px; } }
 
 /* S10 dark band */
 .dark { background: var(--dark); color: var(--on-dark); }

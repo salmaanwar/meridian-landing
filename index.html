@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -211,33 +211,25 @@
   </div>
 </section>
 
-<!-- S9 · For chains -->
-<section class="sec alt screen" id="chains" aria-labelledby="chains-title">
-  <div class="wrap grid" style="align-items:center">
-    <div class="c-1-5">
+<!-- S9 · For chains: lobby clock wall -->
+<section class="sec alt screen chains-sec" id="chains" aria-labelledby="chains-title">
+  <div class="wrap chains-layout">
+    <div class="chains-intro">
       <h2 class="h2" id="chains-title">One brand standard. Every country's way of doing it.</h2>
-      <p class="lead muted" style="margin-top:20px">Set the checklist once for the group. Each property adds what's local. Everyone sees what applies to their room, in their language.</p>
+      <p class="lead muted">Set the checklist once for the group. Each property adds what's local, and every housekeeper sees it in their own language.</p>
+      <ul class="clocks" aria-label="Choose a property"><li><button type="button" class="clock-btn" data-city="cairo" aria-pressed="true"><span class="clock" data-tz="Africa/Cairo" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ss"></i></span><span class="city">Cairo</span><span class="time" data-tz="Africa/Cairo"></span></button></li><li><button type="button" class="clock-btn" data-city="dubai" aria-pressed="false"><span class="clock" data-tz="Asia/Dubai" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ss"></i></span><span class="city">Dubai</span><span class="time" data-tz="Asia/Dubai"></span></button></li><li><button type="button" class="clock-btn" data-city="manila" aria-pressed="false"><span class="clock" data-tz="Asia/Manila" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ss"></i></span><span class="city">Manila</span><span class="time" data-tz="Asia/Manila"></span></button></li><li><button type="button" class="clock-btn" data-city="tokyo" aria-pressed="false"><span class="clock" data-tz="Asia/Tokyo" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ss"></i></span><span class="city">Tokyo</span><span class="time" data-tz="Asia/Tokyo"></span></button></li><li><button type="button" class="clock-btn" data-city="london" aria-pressed="false"><span class="clock" data-tz="Europe/London" aria-hidden="true"><i class="hh"></i><i class="mm"></i><i class="ss"></i></span><span class="city">London</span><span class="time" data-tz="Europe/London"></span></button></li></ul>
     </div>
-    <div class="c-7-12 chain">
-      <svg viewBox="0 0 640 380" role="img" aria-labelledby="chain-desc">
-        <desc id="chain-desc">The group standard feeds three properties. Cairo adds a prayer mat, Dubai adds Arabic coffee set-up, Manila adds slippers at the door.</desc>
-        <g stroke="#cfd8db" stroke-width="2" fill="none"><path d="M320 98 V150 H110 V200"/><path d="M320 150 V200"/><path d="M320 150 H530 V200"/></g>
-        <rect x="190" y="30" width="260" height="68" rx="14" fill="#0e7490"/>
-        <text x="320" y="60" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">Group standard</text>
-        <text x="320" y="82" text-anchor="middle" fill="#cdeaf2" font-size="14">8 areas · same checklist</text>
-        <g font-size="17" font-weight="600" fill="#222">
-          <rect x="20" y="200" width="180" height="140" rx="14" fill="#fff" stroke="#e4e4e4"/><text x="40" y="236">Cairo</text>
-          <rect x="230" y="200" width="180" height="140" rx="14" fill="#fff" stroke="#e4e4e4"/><text x="250" y="236">Dubai</text>
-          <rect x="440" y="200" width="180" height="140" rx="14" fill="#fff" stroke="#e4e4e4"/><text x="460" y="236">Manila</text>
-        </g>
-        <g font-size="14" fill="#6a6a6a"><text x="40" y="262">+ local</text><text x="250" y="262">+ local</text><text x="460" y="262">+ local</text></g>
-        <g font-size="15" fill="#0e7490" font-weight="500"><text x="40" y="300">Prayer mat ready</text><text x="250" y="300">Arabic coffee set</text><text x="460" y="300">Slippers at door</text></g>
-      </svg>
+    <div class="checklist" aria-live="polite">
+      <div class="cl-head">
+        <div><span class="cl-hotel" id="cl-hotel">Meridian Cairo</span><span class="cl-room">Room 412 · Deluxe King</span></div>
+        <span class="cl-lang" id="cl-lang">العربية</span>
+      </div>
+      <ul class="cl-list"><li class="std"><span class="tick" aria-hidden="true"></span>Strip and make the bed<span class="tag">Group</span></li><li class="std"><span class="tick" aria-hidden="true"></span>Deep clean the bathroom<span class="tag">Group</span></li><li class="std"><span class="tick" aria-hidden="true"></span>Restock amenities<span class="tag">Group</span></li><li class="std"><span class="tick" aria-hidden="true"></span>Check the minibar<span class="tag">Group</span></li><li class="std"><span class="tick" aria-hidden="true"></span>Dust and vacuum<span class="tag">Group</span></li></ul>
+      <ul class="cl-local" id="cl-local"></ul>
+      <p class="cl-foot"><b>5</b> group standard · <b id="cl-n">2</b> local to <span id="cl-city">Cairo</span></p>
     </div>
   </div>
 </section>
-
-
 
 <!-- S11 · Try it now -->
 <section class="sec wrap screen" id="try" aria-labelledby="try-title">
@@ -312,6 +304,6 @@
 </footer>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
-<script src="main.js?v=11"></script>
+<script src="main.js?v=12"></script>
 </body>
 </html>
