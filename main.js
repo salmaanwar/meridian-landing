@@ -47,7 +47,7 @@
   }
 
   // language section: greeting cycles EN / AR / FIL every 3s until the user picks one
-  const G = [["English", "Good morning, Joy", "ltr", "en"], ["العربية", "صباح الخير، Joy", "rtl", "ar"], ["Filipino", "Magandang umaga, Joy", "ltr", "fil"]];
+  const G = [["English", "Good morning, Joy", "ltr", "en"], ["العربية", "صباح الخير، جوي", "rtl", "ar"], ["Filipino", "Magandang umaga, Joy", "ltr", "fil"]];
   const gBox = document.getElementById("greet"), gTxt = document.getElementById("greet-text"), gLang = document.getElementById("greet-lang");
   const gBtns = [...document.querySelectorAll(".greet-pills button")];
   let gi = 0, gAuto = !reduce.matches;
