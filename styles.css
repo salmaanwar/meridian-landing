@@ -171,7 +171,6 @@ a { color: inherit; }
 .snip-radio { background: #fff; }
 .snip-radio .quote { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .pain-body { padding: min(18px, 2.4vh) 20px min(20px, 2.6vh); }
-.pain-tool { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
 .pain h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 4px; }
 .pain p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) { .pain:hover .pain-media img { transform: none; } }
