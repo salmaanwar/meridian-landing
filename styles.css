@@ -26,6 +26,7 @@
   --m: 40px;                  /* page margin */
   --sec: clamp(64px, 11vh, 130px); /* section padding, scales with screen height */
   --r: 14px;
+  --r-btn: 14px;             /* button corners, as in the app */
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 @media (max-width: 767px) { :root { --m: 20px; --sec: 72px; } }
@@ -59,7 +60,7 @@ a { color: inherit; }
 .screen { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; font: 600 16px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color .2s var(--ease), transform .2s var(--ease); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r-btn); border: 0; font: 600 16px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color .2s var(--ease), transform .2s var(--ease); }
 .btn-primary { background: var(--brand); color: #fff; }
 .btn-primary:hover { background: var(--brand-dark); }
 .btn-light { background: #fff; color: var(--brand); }
@@ -75,7 +76,7 @@ a { color: inherit; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; padding: 6px 12px 6px 8px; border-radius: 12px; background: rgba(255,255,255,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .logo img { width: 26px; height: 29px; }
 .nav-right { display: flex; gap: 8px; align-items: center; position: relative; }
-.pill { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: 500 16px var(--font); color: var(--ink); background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(34,34,34,.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); cursor: pointer; }
+.pill { min-height: 44px; padding: 0 18px; border-radius: var(--r-btn); border: 0; font: 500 16px var(--font); color: var(--ink); background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(34,34,34,.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); cursor: pointer; }
 .nav .btn { min-height: 44px; }
 .menu { position: absolute; top: 54px; inset-inline-end: 0; min-width: 220px; background: #fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.14); padding: 8px; display: none; }
 .menu.open { display: block; }
@@ -406,7 +407,7 @@ a { color: inherit; }
 .faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 .faq details p { margin: 0 0 min(12px, 1.6vh); font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .faq-more { margin: min(14px, 1.6vh) 0 0; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 14px; color: var(--ink-2); }
-.faq-contact { display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 9px 16px; border-radius: 999px; transition: background-color .2s; }
+.faq-contact { display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 9px 16px; border-radius: var(--r-btn); transition: background-color .2s; }
 .faq-contact:hover { background: var(--brand-dark); }
 .sec.screen.faq-sec { padding-block: 72px 10px; }
 @media (max-width: 767px) { .faq-stage { padding: 0; flex-direction: column; } .faq-photo { position: relative; height: 220px; } .faq-panel { width: 100%; border-radius: 0; background: #fff; } }
