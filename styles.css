@@ -111,10 +111,10 @@ a { color: inherit; }
 .phone img { border-radius: 35px; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: top; background: #fff; }
 
 /* S3 video window: one screen, like the reference image */
-.window { position: relative; height: 100svh; min-height: 480px; background: #fff; overflow: hidden; display: grid; place-items: center; }
-.window-wrap { position: absolute; inset: 0; }
+.window { position: relative; height: 100svh; min-height: 480px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: flex-end; gap: 1vw; }
+.window-wrap { position: relative; z-index: 5; flex: none; }
 /* the phone is about 1.1x the stage height, so the stage is sized from the screen height */
-.stage { position: relative; z-index: 1; container-type: inline-size; aspect-ratio: 16 / 9; width: min(62vw, calc((100svh - 190px) * 1.6)); margin-top: 10px; justify-self: end; margin-inline-end: 8vw; }
+.stage { position: relative; z-index: 1; container-type: inline-size; aspect-ratio: 16 / 9; width: min(62vw, calc((100svh - 190px) * 1.6)); margin-top: 10px; margin-inline-end: 8vw; flex: none; }
 .stage .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 76%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 76%, transparent 100%);
   filter: brightness(1.03) contrast(1.02); }
@@ -125,7 +125,7 @@ a { color: inherit; }
 .stage .island { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); top: -1.6cqw; width: 6cqw; height: 1.6cqw; border-radius: 2cqw; background: #111; }
 .stage .appbar { position: absolute; z-index: 4; left: 35.95cqw; width: 28.1cqw; top: 1.2cqw; height: 5.6cqw; padding-top: 1.2cqw; display: flex; align-items: center; justify-content: center; gap: .9cqw; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid rgba(0,0,0,.06); font: 700 2.3cqw/1 var(--font); color: var(--ink); letter-spacing: -0.01em; }
 .stage .appbar img { width: 2.1cqw; height: auto; }
-.window-copy { position: absolute; inset-inline-start: var(--m); top: 50%; transform: translateY(-50%); z-index: 5; max-width: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: min(28px, 3.5vh); }
+.window-copy { max-width: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: min(28px, 3.5vh); }
 .window-copy p { font-size: clamp(20px, min(2vw, 3.4vh), 30px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
 .window-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .qr { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 14px 10px; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; color: var(--ink-2); text-decoration: none; transition: background-color .2s; }
