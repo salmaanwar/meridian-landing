@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian — housekeeping for international hotels</title>
+<meta name="description" content="Meridian gives every housekeeper their next room, a picture checklist and the guest's notes, in their own language, even with no signal. 30 days free.">
+<link rel="icon" href="media/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+
+<!-- S1 · Navigation -->
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Meridian, back to top"><img src="media/logo-mark.svg" alt="" width="26" height="29">Meridian</a>
+  <div class="nav-right">
+    <button class="pill" type="button" aria-expanded="false" aria-controls="menu" id="menu-btn">Menu</button>
+    <nav class="menu" id="menu" aria-label="Sections">
+      <a href="#product">Product</a>
+      <a href="#notes">Guest notes</a>
+      <a href="#chains">For chains</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="#trial"><span class="long">Start free trial</span><span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- S2 · Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-slides" id="hero-slides" aria-hidden="true">
+    <img class="slide on" src="media/hero-1.webp" alt="" data-cap="Room 412 · Ready · 10:40" fetchpriority="high">
+    <img class="slide" src="media/hero-2.webp" alt="" data-cap="Room 418 · Cleaning · 11:05" loading="lazy">
+    <img class="slide" src="media/hero-3.webp" alt="" data-cap="Floor 4 · Cart restocked · 07:30" loading="lazy">
+    <img class="slide" src="media/hero-4.webp" alt="" data-cap="Linen room · 120 towels in · 06:50" loading="lazy">
+    <img class="slide" src="media/hero-5.webp" alt="" data-cap="Room 420 · Inspected · 12:15" loading="lazy">
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy" id="hero-copy">
+    <h1 class="hero-line" id="hero-title" data-i18n="title">Every room ready. In every language.</h1>
+    <a class="hero-link" href="#try"><span data-i18n="cta2">Try the housekeeper app</span> <span aria-hidden="true">→</span></a>
+  </div>
+  <p class="wordmark hero-word" aria-hidden="true">Meridian</p>
+  <div class="hero-side">
+    <p class="hero-cap" id="hero-cap" aria-live="off">Room 412 · Ready · 10:40</p>
+    <div class="lang-switch" role="group" aria-label="Show this headline in">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+      <button type="button" data-lang="fil" aria-pressed="false" lang="fil">Filipino</button>
+    </div>
+  </div>
+</section>
+
+<!-- S3 · Through the phone (video window) -->
+<section class="window" aria-labelledby="window-title">
+  <div class="window-wrap">
+    <div class="window-copy">
+      <h2 class="sr-only" id="window-title">Through the phone</h2>
+      <p>Your rooms. Their routine.<br>Ready before check-in.</p>
+    </div>
+    <div class="window-cta">
+      <span>Try it yourself</span>
+      <a class="btn btn-primary" href="#trial">Start free trial</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <img class="still" src="media/room-messy.webp" width="2400" height="1340" alt="A hotel room after checkout: unmade bed, towels and clothes on the floor, an open suitcase.">
+    <div class="body" aria-hidden="true"></div>
+    <div class="clip">
+      <video id="room-video" src="media/room-clean.mp4" poster="media/room-messy.webp" muted loop playsinline preload="metadata" aria-label="Through the phone, a housekeeper makes the bed and clears the room. AI-generated film."></video>
+    </div>
+    <div class="island" aria-hidden="true"></div>
+  </div>
+  <button class="play-toggle" type="button" id="play-toggle" aria-pressed="false">Pause</button>
+  <div class="window-foot">
+    <a class="scroll" href="#product">Scroll to explore<br><span aria-hidden="true">&#8964;</span></a>
+    <a class="qr" href="https://claude.ai/artifact/534PA7J2o4pTmpDAe8EPQe" target="_blank" rel="noopener"><img src="media/qr-app.svg" alt="QR code to open the Meridian housekeeper app" width="70" height="70">See for yourself ↗</a>
+  </div>
+</section>
+
+<!-- S4 · At a glance -->
+<section class="sec wrap screen" id="product" aria-labelledby="glance-title">
+  <div class="grid">
+    <p class="lead c-1-5">Built for the floor.<br>Down to the last <span class="accent">pillow.</span></p>
+    <div class="c-7-12">
+      <h2 class="h2" id="glance-title">Meridian at a glance</h2>
+      <p class="lead" style="margin-top:20px">A housekeeping app your team opens once and understands. Everything a manager needs to check, on one sheet.</p>
+      <dl class="spec">
+        <div><dt>Languages</dt><dd>English · <span lang="ar">العربية</span> · Filipino</dd></div>
+        <div><dt>Devices</dt><dd>Own phone (face) or cart tablet (PIN)</dd></div>
+        <div><dt>Without signal</dt><dd>Keeps working, syncs later</dd></div>
+        <div><dt>PMS</dt><dd>Oracle OPERA first</dd></div>
+        <div><dt>Supervisors</dt><dd>Their own view, in the same app</dd></div>
+        <div><dt>Free trial</dt><dd>30 days · one property · no card</dd></div>
+      </dl>
+      <a class="link" href="#shift">See how a shift works <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- S5 · The floor today -->
+<section class="sec alt screen" aria-labelledby="floor-title">
+  <div class="wrap grid">
+    <div class="c-1-5">
+      <h2 class="h2" id="floor-title">Your floor runs on paper, radios and a WhatsApp group.</h2>
+    </div>
+    <div class="c-7-12">
+      <div class="scenes scenes-side">
+        <div class="scene"><h3>The room sheet is out of date by 07:15.</h3><p>A late checkout, an early arrival, a VIP upgrade. The paper doesn't know.</p></div>
+        <div class="scene"><h3>Instructions get lost in translation.</h3><p>Your team speaks many languages. The standard operating procedure speaks one.</p></div>
+        <div class="scene"><h3>Reception keeps calling.</h3><p>"Is 412 ready?" Nobody knows until someone walks there.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 · Made for the people who clean -->
+<section class="sec wrap screen lang-sec" aria-labelledby="lang-title">
+  <div class="head2">
+    <div><h2 class="h2" id="lang-title">If they can see it, they can do it.</h2></div>
+    <p class="lead muted">Every step is a picture. Text is short, in the housekeeper's own language, and Arabic reads right to left.</p>
+  </div>
+  <div class="lang-grid">
+    <figure class="lang-photo">
+      <img src="media/hero-2.webp" alt="A housekeeper smoothing a white duvet in a hotel room." loading="lazy">
+      <div class="phone lang-phone"><img src="media/app-home.webp" alt="Meridian home screen: next room 412, guest notes and today's progress." width="640" height="1382" loading="lazy"></div>
+      <figcaption>Room 418 · Joy · Floor 4</figcaption>
+    </figure>
+    <div class="lang-panel">
+      <div class="greet" id="greet" aria-live="polite">
+        <small id="greet-lang">English</small>
+        <p id="greet-text">Good morning, Joy</p>
+      </div>
+      <div class="greet-pills" role="group" aria-label="Show greeting in">
+        <button type="button" data-g="0" aria-pressed="true">EN</button>
+        <button type="button" data-g="1" aria-pressed="false" lang="ar">ع</button>
+        <button type="button" data-g="2" aria-pressed="false">FIL</button>
+      </div>
+      <ul class="lang-facts">
+        <li><span>01</span>Picture checklists, one tap per step</li>
+        <li><span>02</span>Arabic right to left, the way it should</li>
+        <li><span>03</span>Own phone or a shared cart tablet</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S7 · A shift, start to finish -->
+<section id="shift" aria-labelledby="shift-title">
+  <div class="wrap shift-head grid">
+    <div class="c-7-12">
+      <h2 class="h2" id="shift-title">One room at a time. Always the right one.</h2>
+    </div>
+  </div>
+  <div class="shift" id="shift-track-wrap">
+    <div class="shift-sticky">
+      <div class="track" id="track">
+        <article class="panel"><img class="panel-img" src="media/shift-1.webp" alt="Joy unlocks Meridian with her face in the staff locker room." loading="lazy"><div class="panel-copy"><div class="num">01</div><h3>Look at the phone. You're in.</h3><p>Face unlock on their own phone, or a 4-digit PIN on the shared cart tablet.</p></div><span class="step-count">01 / 04</span></article>
+        <article class="panel"><img class="panel-img" src="media/shift-2.webp" alt="Joy reads the day's briefing on her phone in the housekeeping office." loading="lazy"><div class="panel-copy"><div class="num">02</div><h3>Today's briefing, in two seconds.</h3><p>From the supervisor: VIPs on floor 4, lift B closed, early arrivals, new towels on shelf 2.</p></div><span class="step-count">02 / 04</span></article>
+        <article class="panel"><img class="panel-img" src="media/shift-3.webp" alt="Joy pushes her cart down the corridor, checking her next room on the phone." loading="lazy"><div class="panel-copy"><div class="num">03</div><h3>Go to the next room.</h3><p>Urgent rooms and early check-ins jump to the top. Guest notes sit right under the room card.</p></div><span class="step-count">03 / 04</span></article>
+        <article class="panel"><img class="panel-img" src="media/shift-4.webp" alt="Joy marks the finished room as done on her phone." loading="lazy"><div class="panel-copy"><div class="num">04</div><h3>Tap “Room done”.</h3><p>The supervisor sees it straight away and inspects. Reception sees “Ready” in the PMS.</p></div><span class="step-count">04 / 04</span></article>
+      </div>
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- S8 · Guest notes -->
+<section class="sec wrap screen" id="notes" aria-labelledby="notes-title">
+  <div class="head2">
+    <div><h2 class="h2" id="notes-title">Respect travels. So should the room notes.</h2></div>
+    <p class="lead muted">Guests bring their customs with them. Meridian turns their requests into simple notes: what to do, what not to do, and why.</p>
+  </div>
+  <div class="notes">
+    <div class="note"><h3><span class="ic" aria-hidden="true">🕌</span>Prayer mat</h3><dl><dt class="do">Do</dt><dd>Clean around it.</dd><dt class="dont">Don't</dt><dd>Move the mat or items on it.</dd><dt class="why">Why</dt><dd>It faces the Qibla, the direction of Mecca.</dd></dl></div>
+    <div class="note"><h3><span class="ic" aria-hidden="true">🍷</span>No alcohol</h3><dl><dt class="do">Do</dt><dd>Take wine and beer out of the minibar.</dd><dt class="why">Why</dt><dd>The guest asked for a room without alcohol.</dd></dl></div>
+    <div class="note"><h3><span class="ic" aria-hidden="true">👩</span>Female staff</h3><dl><dt class="do">Do</dt><dd>A woman cleans this room.</dd><dt class="why">Why</dt><dd>The guest asked for this for privacy.</dd></dl></div>
+    <div class="note"><h3><span class="ic" aria-hidden="true">👟</span>Shoes off</h3><dl><dt class="do">Do</dt><dd>Use shoe covers inside.</dd><dt class="why">Why</dt><dd>In the guest's home, shoes stay at the door.</dd></dl></div>
+    <div class="note"><h3><span class="ic" aria-hidden="true">🌙</span>Quiet hours</h3><dl><dt class="do">Do</dt><dd>Clean after 11:00.</dd><dt class="why">Why</dt><dd>The guest works at night and sleeps late.</dd></dl></div>
+    <div class="note"><h3><span class="ic" aria-hidden="true">🦮</span>Service dog</h3><dl><dt class="do">Do</dt><dd>Leave the water bowl and bed.</dd><dt class="dont">Don't</dt><dd>Touch or feed the dog.</dd></dl></div>
+  </div>
+  <p class="foot-note">Notes come from the guest's own request in your PMS, never from guessing who they are.</p>
+</section>
+
+<!-- S9 · For chains -->
+<section class="sec alt screen" id="chains" aria-labelledby="chains-title">
+  <div class="wrap grid" style="align-items:center">
+    <div class="c-1-5">
+      <h2 class="h2" id="chains-title">One brand standard. Every country's way of doing it.</h2>
+      <p class="lead muted" style="margin-top:20px">Set the checklist once for the group. Each property adds what's local. Everyone sees what applies to their room, in their language.</p>
+    </div>
+    <div class="c-7-12 chain">
+      <svg viewBox="0 0 640 380" role="img" aria-labelledby="chain-desc">
+        <desc id="chain-desc">The group standard feeds three properties. Cairo adds a prayer mat, Dubai adds Arabic coffee set-up, Manila adds slippers at the door.</desc>
+        <g stroke="#cfd8db" stroke-width="2" fill="none"><path d="M320 98 V150 H110 V200"/><path d="M320 150 V200"/><path d="M320 150 H530 V200"/></g>
+        <rect x="190" y="30" width="260" height="68" rx="14" fill="#0e7490"/>
+        <text x="320" y="60" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">Group standard</text>
+        <text x="320" y="82" text-anchor="middle" fill="#cdeaf2" font-size="14">8 areas · same checklist</text>
+        <g font-size="17" font-weight="600" fill="#222">
+          <rect x="20" y="200" width="180" height="140" rx="14" fill="#fff" stroke="#e4e4e4"/><text x="40" y="236">Cairo</text>
+          <rect x="230" y="200" width="180" height="140" rx="14" fill="#fff" stroke="#e4e4e4"/><text x="250" y="236">Dubai</text>
+          <rect x="440" y="200" width="180" height="140" rx="14" fill="#fff" stroke="#e4e4e4"/><text x="460" y="236">Manila</text>
+        </g>
+        <g font-size="14" fill="#6a6a6a"><text x="40" y="262">+ local</text><text x="250" y="262">+ local</text><text x="460" y="262">+ local</text></g>
+        <g font-size="15" fill="#0e7490" font-weight="500"><text x="40" y="300">Prayer mat ready</text><text x="250" y="300">Arabic coffee set</text><text x="460" y="300">Slippers at door</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- S11 · Try it now -->
+<section class="sec wrap screen" id="try" aria-labelledby="try-title">
+  <div class="try">
+    <div>
+      <h2 class="h2" id="try-title">Open the housekeeper app. It's live.</h2>
+      <p class="lead muted" style="margin:20px 0 34px">Skip the intro, choose "My phone", unlock with your face and start your first shift. On a laptop it opens in a phone frame.</p>
+      <a class="btn btn-primary" href="https://claude.ai/artifact/534PA7J2o4pTmpDAe8EPQe" target="_blank" rel="noopener">Try the housekeeper app ↗</a>
+    </div>
+    <div class="try-card">
+      <div class="phone"><img src="media/app-home.webp" alt="" width="640" height="1382" loading="lazy"></div>
+      <div class="qr-box"><img src="media/qr-app.svg" alt="QR code to open the Meridian app on your phone" width="140" height="140">Scan on your phone</div>
+    </div>
+  </div>
+</section>
+
+<!-- S12 · FAQ -->
+<section class="sec alt screen" id="faq" aria-labelledby="faq-title">
+  <div class="wrap grid">
+    <h2 class="h2 c-1-4" id="faq-title">Questions managers ask us</h2>
+    <div class="c-6-12 faq">
+      <details><summary>What do I get in the free trial?</summary><p>30 days on one property: every room, unlimited housekeepers and supervisors, all languages. No credit card.</p></details>
+      <details><summary>Do my housekeepers need their own phones?</summary><p>No. They can use their own phone with face unlock, or a shared cart tablet with a 4-digit PIN.</p></details>
+      <details><summary>Which languages are included?</summary><p>English, Arabic (right to left) and Filipino today. Tell us which languages your team speaks and we'll add them.</p></details>
+      <details><summary>How do you connect to our PMS?</summary><p>We start you on demo rooms on day one, then connect your PMS during the first week. Oracle OPERA comes first.</p></details>
+      <details><summary>What happens with no signal?</summary><p>The app keeps working. Updates wait on the device and sync when the signal is back.</p></details>
+      <details><summary>How is guest privacy protected?</summary><p>Privacy-flagged rooms hide the guest's name and block photos. Guest notes come only from the guest's own requests.</p></details>
+      <details><summary>How much does it cost after the trial?</summary><p>A simple price per room, per month. We'll share it before your trial ends — no surprise invoice.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- S13 · Start your free trial -->
+<section class="sec screen" id="trial" aria-labelledby="trial-title">
+  <div class="trial">
+    <div>
+      <h2 class="h2" id="trial-title">Give your floor a better morning.</h2>
+      <p class="lead" style="margin-top:20px;color:var(--on-dark-2)">Start a 30-day free trial for one property. You'll get demo rooms today and a link to send to your housekeepers.</p>
+      <ul class="promise"><li>No credit card</li><li>Every room, unlimited staff</li><li>Cancel any time</li></ul>
+    </div>
+    <div>
+      <form id="trial-form" novalidate>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div class="field full"><label for="f-hotel">Hotel or group name</label><input id="f-hotel" name="hotel" autocomplete="organization" required aria-describedby="e-hotel"><span class="err" id="e-hotel"></span></div>
+        <div class="field"><label for="f-rooms">Number of rooms</label><select id="f-rooms" name="rooms" required aria-describedby="e-rooms"><option value="">Choose</option><option>1–50</option><option>51–150</option><option>151–400</option><option>400+</option></select><span class="err" id="e-rooms"></span></div>
+        <div class="field"><label for="f-pms">PMS</label><select id="f-pms" name="pms" required aria-describedby="e-pms"><option value="">Choose</option><option>Oracle OPERA</option><option>Mews</option><option>Cloudbeds</option><option>Protel</option><option>Other</option></select><span class="err" id="e-pms"></span></div>
+        <button class="btn btn-light" type="submit">Start free trial</button>
+      </form>
+      <div class="success" id="success" role="status" tabindex="-1">
+        <h3>Check your inbox.</h3>
+        <p class="lead" style="color:var(--on-dark-2)">We've sent your sandbox link to <strong id="s-email"></strong>. Share it with two housekeepers and clean your first room together.</p>
+        <p style="font-size:14px;color:var(--on-dark-2);margin-top:24px">(Demo page: nothing was sent or stored.)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- S14 · Footer -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <p class="muted" style="margin:0 0 8px">Meridian</p>
+      <p class="lead">Housekeeping for international hotels.</p>
+      <p class="small-print">© 2026 Meridian. A concept by Salma at Trianglz.</p>
+    </div>
+    <nav aria-label="Footer"><a href="#product">Product</a><a href="#notes">Guest notes</a><a href="#chains">For chains</a><a href="#faq">FAQ</a><a href="#try">Try the app</a></nav>
+  </div>
+  <p class="wordmark" aria-hidden="true">Meridian</p>
+</footer>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<script src="main.js?v=7"></script>
+</body>
+</html>
