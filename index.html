@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=59">
+<link rel="stylesheet" href="styles.css?v=62">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -320,18 +320,6 @@
         </div>
       </article>
 
-      <div class="ip-mid">
-        <div class="ip-switch" role="group" aria-label="Show an inspection result">
-          <button type="button" aria-pressed="true" data-r="pass">Score 92</button>
-          <button type="button" aria-pressed="false" data-r="fix">Score 84</button>
-        </div>
-        <svg class="ip-arrow" viewBox="0 0 120 16" aria-hidden="true"><path d="M2 8h112M106 2l8 6-8 6"/></svg>
-        <ul class="ip-rules">
-          <li data-r="pass"><b>90 or more</b>Room goes to Ready</li>
-          <li data-r="fix"><b>Under 90</b>Back to the housekeeper, with photos</li>
-        </ul>
-      </div>
-
       <article class="ip-card">
         <div class="ip-photo"><img src="media/inspect-housekeeper.webp?v=2" alt="A housekeeper in a teal uniform polishes a bathroom mirror." width="1100" height="825" loading="lazy">
           <span class="ip-chip" id="ip-note"></span></div>
@@ -341,6 +329,14 @@
           <p id="ip-p"></p>
         </div>
       </article>
+      <div class="ip-seam"><div class="ip-switch" role="group" aria-label="Show an inspection result">
+          <button type="button" aria-pressed="true" data-r="pass">Score 92</button>
+          <button type="button" aria-pressed="false" data-r="fix">Score 84</button>
+        </div></div>
+      <ul class="ip-rules">
+          <li data-r="pass"><b>90 or more</b>Room goes to Ready</li>
+          <li data-r="fix"><b>Under 90</b>Back to the housekeeper, with photos</li>
+        </ul>
     </div>
   </div>
 </section>
