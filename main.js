@@ -21,38 +21,52 @@
     fil: { eyebrow: "Housekeeping software para sa mga internasyonal na hotel", title: "Handa ang bawat kuwarto. Sa bawat wika.",
       body: "Binibigay ng Meridian sa bawat housekeeper ang susunod na kuwarto, checklist na may larawan at mga tala ng bisita — sa sarili nilang wika, kahit walang signal.",
       cta: "Simulan ang libreng trial", cta2: "Subukan ang housekeeper app", trust: "30 araw na libre · Walang credit card · Handa sa isang araw" },
+    fr: { title: "Chaque chambre prête. Dans chaque langue.", cta2: "Essayer l'appli des équipes d'étage" },
+    de: { title: "Jedes Zimmer bereit. In jeder Sprache.", cta2: "Die Housekeeping-App testen" },
+    ko: { title: "모든 객실 준비 완료. 모든 언어로.", cta2: "하우스키퍼 앱 체험하기" },
   };
+  // shared language dropdown (hero + greeting): button + listbox, arrow keys, Enter, Escape
+  const lselPick = new Map();
+  const lsel = (root, onPick) => {
+    const btn = root.querySelector(".lsel-btn"), list = root.querySelector(".lsel-list"), cur = root.querySelector(".lsel-cur");
+    const opts = [...list.querySelectorAll("[role=option]")];
+    let act = 0;
+    const mark = (i) => { act = i; opts.forEach((o, k) => o.classList.toggle("act", k === i)); list.setAttribute("aria-activedescendant", opts[i].id); };
+    const open = (v) => {
+      btn.setAttribute("aria-expanded", String(v)); list.hidden = !v; root.classList.toggle("open", v);
+      if (v) { mark(Math.max(0, opts.findIndex((o) => o.getAttribute("aria-selected") === "true"))); list.focus(); }
+    };
+    const choose = (i, silent) => {
+      opts.forEach((o, k) => o.setAttribute("aria-selected", String(k === i)));
+      cur.textContent = opts[i].firstChild.textContent; cur.lang = opts[i].dataset.lang;
+      btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/:.*/, ": " + cur.textContent));
+      if (!silent) onPick(opts[i].dataset.lang, i);
+    };
+    btn.addEventListener("click", () => open(list.hidden));
+    opts.forEach((o, i) => { o.addEventListener("click", () => { choose(i); open(false); btn.focus(); }); o.addEventListener("mousemove", () => mark(i)); });
+    list.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); mark(Math.min(opts.length - 1, act + 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); mark(Math.max(0, act - 1)); }
+      else if (e.key === "Home") { e.preventDefault(); mark(0); }
+      else if (e.key === "End") { e.preventDefault(); mark(opts.length - 1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(act); open(false); btn.focus(); }
+      else if (e.key === "Escape" || e.key === "Tab") { open(false); if (e.key === "Escape") btn.focus(); }
+    });
+    document.addEventListener("click", (e) => { if (!root.contains(e.target)) open(false); });
+    lselPick.set(root, choose);
+  };
+
   const heroCopy = document.getElementById("hero-copy");
-  document.querySelectorAll(".lang-switch button").forEach((b) => b.addEventListener("click", () => {
-    const l = b.dataset.lang;
-    document.querySelectorAll(".lang-switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  lsel(document.querySelector(".lsel-hero"), (l) => {
     heroCopy.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = copy[l][el.dataset.i18n]; });
     heroCopy.lang = l; heroCopy.dir = l === "ar" ? "rtl" : "ltr";
-  }));
+  });
 
-  // custom cursor: orange circle, eased follow; grows over links, buttons and photos; native cursor kept in text fields
-  const cur = document.getElementById("cursor");
-  if (cur && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.documentElement.classList.add("has-cursor");
-    let x = -100, y = -100, cx = x, cy = y;
-    addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("on");
-      const t = e.target.closest("input, textarea");
-      cur.style.visibility = t ? "hidden" : "";
-      const lab = e.target.closest("[data-cursor]");
-      cur.textContent = lab ? lab.dataset.cursor : "";
-      cur.classList.toggle("label", !!lab);
-      cur.classList.toggle("big", !lab && !!e.target.closest("a, button, summary, select, .tile, .stage, .hero-slides, .try-card"));
-    }, { passive: true });
-    document.addEventListener("mouseleave", () => cur.classList.remove("on"));
-    const k = reduce.matches ? 1 : 0.22;
-    const loop = () => { cx += (x - cx) * k; cy += (y - cy) * k; cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loop); };
-    loop();
-  }
-
-  // language section: greeting cycles EN / AR / FIL every 3s until the user picks one
-  const G = [["English", "Good morning, Joy", "ltr", "en"], ["العربية", "صباح الخير، جوي", "rtl", "ar"], ["Filipino", "Magandang umaga, Joy", "ltr", "fil"]];
+  // language section: greeting cycles through the languages every 3s until the user picks one
+  const G = [["English", "Good morning, Joy", "ltr", "en"], ["العربية", "صباح الخير، جوي", "rtl", "ar"], ["Filipino", "Magandang umaga, Joy", "ltr", "fil"],
+    ["Français", "Bonjour, Joy", "ltr", "fr"], ["Deutsch", "Guten Morgen, Joy", "ltr", "de"], ["한국어", "좋은 아침이에요, 조이", "ltr", "ko"]];
   const gBox = document.getElementById("greet"), gTxt = document.getElementById("greet-text"), gLang = document.getElementById("greet-lang");
-  const gBtns = [...document.querySelectorAll(".greet-pills button")];
+  const gSel = document.querySelector(".lsel-greet");
   let gi = 0, gAuto = !reduce.matches;
   const setG = (i) => {
     gi = i; gTxt.classList.add("out");
@@ -60,10 +74,11 @@
       const [l, t, d, code] = G[i]; gLang.textContent = l; gTxt.textContent = t; gBox.dir = d; gTxt.lang = code;
       gTxt.classList.remove("out");
     }, 300);
-    gBtns.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
   };
-  gBtns.forEach((b, k) => b.addEventListener("click", () => { gAuto = false; setG(k); }));
-  if (gBox) setInterval(() => { if (gAuto && !document.hidden) setG((gi + 1) % G.length); }, 3000);
+  if (gSel) {
+    lsel(gSel, (code, i) => { gAuto = false; setG(i); });
+    setInterval(() => { if (gAuto && !document.hidden && !gSel.classList.contains("open")) { const n = (gi + 1) % G.length; setG(n); lselPick.get(gSel)(n, true); } }, 3000);
+  }
 
   // S2 hero photo series: crossfade every 5s, paused with reduced motion or when the tab is hidden
   const slides = [...document.querySelectorAll("#hero-slides .slide")];
