@@ -836,3 +836,11 @@ form[hidden] { display: none; }
 .room-t.urgent::after { right: auto; inset-inline-end: 5px; }
 .ip-chip { left: auto; inset-inline-start: 12px; }
 [dir="rtl"] .step-count { direction: ltr; }
+
+/* inspector (supervisor) half of the inspection card: dark teal, so the two roles read as two sides */
+.insp-flow .ip-card:first-of-type { background: var(--dark); color: #fff; }
+.insp-flow .ip-card:first-of-type .ip-role { color: #8fd3e0; }
+.insp-flow .ip-card:first-of-type h3 { color: #fff; }
+.insp-flow .ip-card:first-of-type .ip-body p { color: rgba(255,255,255,.78); }
+.insp-flow .ip-card + .ip-card { border-inline-start: 0; }
+html, body { overflow-x: clip; }
