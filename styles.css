@@ -841,3 +841,11 @@ html, body { overflow-x: clip; }
 
 /* the two supervisor sections (portal + inspection) share one background, so they read as one part of the page */
 .sup-sec, .insp-sec { background: #e3f0f3; }
+
+/* inspection heading: one line of text directly under the title */
+.insp-head { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; }
+.insp-head p { max-width: none; }
+@media (min-width: 1024px) {
+  .insp-head p { white-space: nowrap; }
+  .insp-flow .ip-photo { min-height: min(300px, calc(100svh - 230px)); }
+}
